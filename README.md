@@ -2,7 +2,21 @@
 
 Use the c to make some 🎊!
 
-Access it for yourself at: <https://leesahanders.github.io/5-ways-not-to-upgrade-posit-team/#/title-slide> 
+Access it for yourself at: <https://leesahanders.github.io/5-ways-not-to-upgrade-posit-team/>
+
+- Short form: <https://leesahanders.github.io/5-ways-not-to-upgrade-posit-team/short-form/>
+- Long form: <https://leesahanders.github.io/5-ways-not-to-upgrade-posit-team/long-form/>
+
+Old links (`.../#/title-slide`) redirect to the long form.
+
+## Folders
+
+- `long-form-presentation/`: the full version with horror stories and all the details. Frozen, don't edit.
+- `short-form-presentation/`: the shorter webinar version. Work here.
+
+Each folder is its own Quarto project: run the commands below from inside the folder you want. Both use `posit.scss` for the theme. Each has its own copy of the images and extensions.
+
+Never commit `story-sources-internal.md`. It has internal ticket numbers, and this repo is public. The root `.gitignore` excludes it in every folder.
 
 ## Setup 
 
@@ -10,7 +24,7 @@ From a terminal in positron run `quarto install tinytex` and `quarto install chr
 
 Preview it: 
 ```
-cd presentation
+cd short-form-presentation   # or long-form-presentation
 quarto render Presentation.qmd
 quarto preview Presentation.qmd --no-browser --port 5503
 quarto preview Presentation.qmd --no-browser --no-watch-inputs --port 5503
@@ -32,11 +46,18 @@ See: <https://github.com/quarto-dev/quarto-cli/issues/13006>
 
 Notes for the developer:
 
-This presentation is published to GH pages using the quarto CLI. 
+Both decks are published to the `gh-pages` branch, each in its own folder, by `publish.sh` at the repo root:
 
 ```
-quarto publish gh-pages Presentation.qmd
+./publish.sh          # render both decks and commit to the local gh-pages branch (not live yet)
+./publish.sh --push   # same, then push to GitHub (live in a minute or two)
 ```
+
+- The script renders each deck in a temporary copy, so neither deck folder is changed.
+- It publishes only the rendered HTML, its libraries, and `img/`. No `.qmd` or story-sources files. It stops if any show up.
+- The landing page is `site/index.html`.
+
+**Don't use `quarto publish gh-pages` any more.** It replaces the whole branch with one deck, which would take the other one offline.
 
 ## Quarto Presentations Inspiration
 

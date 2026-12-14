@@ -1,0 +1,797 @@
+---
+title: "5 ways not to upgrade Posit Team"
+subtitle: "…and what to do instead"
+author: "Lisa Anders"
+title-slide-attributes:
+  data-background-color: "#17212b"
+format:
+  revealjs:
+    smaller: true
+    width: 1800
+    height: 1050
+    embed-resources: false
+    preview-links: false
+    toc: false
+    menu: true
+    controls: true
+    slide-number: c
+    transition: fade
+    background-transition: fade
+    transition-speed: fast
+    theme: [default, posit.scss]
+    auto-stretch: false
+    center: false
+    footer: "Find the presentation code on github [here](https://github.com/leesahanders/5-ways-not-to-upgrade-posit-team)"
+    logo: img/posit-logo-black-TM.png
+revealjs-plugins:
+  - editable
+  - confetti
+filters:
+  - editable
+editor: source
+---
+
+## Easy, painless upgrades
+
+:::::: {.flow}
+
+::: {.flow-card .flow-before}
+[Today]{.label}
+
+![](/img/upgrades.jpg)
+
+Upgrades are scary and overwhelming. 
+:::
+
+::: {.flow-arrow}
+→
+:::
+
+::: {.flow-card .flow-after}
+[After this talk]{.label}
+
+![](/img/deploying-new-release.jpg)
+
+Upgrades are planned, tested, and boring.
+:::
+
+::::::
+
+::: {.goal}
+**My goal:** help you go forth and upgrade **with confidence**. We'll look at six common ways upgrades go wrong, and what helps instead.
+:::
+
+::: notes
+Press the S key (or use the Navigation Menu) to show the speaker view.
+
+Welcome! Today is a tour of the upgrade mistakes I've seen (and maybe made). Each one comes with what goes wrong and what to do instead.
+
+I'm one of Posit's onboarding engineers. I've helped a lot of teams install, and a lot of teams recover. Today is a tour of the ways upgrades go wrong. Every story in here really happened (details changed to protect the innocent).
+:::
+
+## Quick poll 🗳️
+
+### When did you last upgrade your Posit products?
+
+:::::: {.card-grid .poll}
+
+::: {.card}
+**A.** In the last 3 months
+:::
+
+::: {.card}
+**B.** In the last year
+:::
+
+::: {.card}
+**C.** More than a year ago
+:::
+
+::: {.card}
+**D.** ...what's an upgrade? 😅
+:::
+
+::::::
+
+::: {.aside-note}
+**Not sure which version you're on?** OS: `cat /etc/os-release`. Products: `rstudio-server version`, `/opt/rstudio-connect/bin/connect --version`, `cat /opt/rstudio-pm/VERSION`. Know your dates: [https://docs.posit.co/supported-versions/](https://docs.posit.co/supported-versions/) More in the [cheat sheet](#cheat-sheet-which-version-am-i-on).
+:::
+
+::: notes
+Run this as a webinar poll if the platform has one, otherwise ask people to answer in chat. Come back to the results in section 1: if lots of people answered C or D, that section is for them.
+:::
+
+## Why upgrade? 
+
+Upgrades aren't only about avoiding problems. They bring good stuff too:
+
+:::::: {.card-grid}
+
+::: {.card}
+[Security]{.label}
+
+Fixes for vulnerabilities, in the products and in the components they ship with.
+:::
+
+::: {.card}
+[New features]{.label}
+
+New IDEs, integrations, and admin tools your users are already asking about.
+:::
+
+::: {.card}
+[Support for newer tools]{.label}
+
+New R, Python, Quarto, and OS versions are supported on current releases.
+:::
+
+::: {.card}
+[Fixes you've been waiting for]{.label}
+
+That bug you reported or worked around may already be fixed.
+:::
+
+::::::
+
+::: {.lesson}
+**Need to convince a change board?** What's new since your version is often a stronger case than the risks of waiting. Release notes: [Workbench](https://docs.posit.co/ide/news/) · [Connect](https://docs.posit.co/connect/news/) · [Package Manager](https://docs.posit.co/rspm/news/)
+:::
+
+## Making upgrades routine
+
+![](/img/aint-broke-dont-fix-it.jpg){fig-align="center" width=45%}
+
+- **Upgrade on a regular cadence** (e.g., quarterly), so each upgrade is small and (ideally) boring
+- Practice makes the process routine: runbook, staging, backups, testing
+- Know your dates: <https://docs.posit.co/supported-versions/>
+
+## A good upgrade, start to finish
+
+:::::: {.timeline}
+
+::: {.step}
+[~4 weeks out]{.label}
+
+**Plan**
+
+- Pick a target version (latest patch)
+- Skim the release notes since your version, Breaking and Deprecated first
+- Check supported versions
+:::
+
+::: {.step}
+[~2 weeks out]{.label}
+
+**Rehearse**
+
+- Back up, then upgrade **staging** on a copy of prod data
+- Run the user-testing list
+- Take notes as you go. They become next time's runbook.
+:::
+
+::: {.step}
+[~1 week out]{.label}
+
+**Announce**
+
+- Maintenance window
+- What's new for users
+- Who to contact
+:::
+
+::: {.step}
+[Upgrade day]{.label}
+
+**Upgrade**
+
+- Stop services, back up
+- Unhold, upgrade, hold again
+- Smoke test, send the all-clear
+:::
+
+::: {.step}
+[The day after]{.label}
+
+**Watch**
+
+- Check the logs
+- Someone on call
+- Note what to improve next time
+:::
+
+::::::
+
+::: {.aside-note}
+**Running HA or Kubernetes?** Upgrade every node together (no mixed versions), and remember the Helm chart has its own version: the product version is its `appVersion`.
+:::
+
+::: notes
+Each of the six ways on the recap slide matches a step of this timeline: release notes and never upgrading (Plan), YOLO (Rehearse), Surprise (Announce and Watch), OS upgrades and maintenance (Upgrade day).
+
+The commands for each step are in the cheat-sheet appendix at the end.
+:::
+
+## Upgrading more than one product
+
+:::::: {.card-grid}
+
+::: {.card}
+[Order]{.label}
+
+Posit doesn't require an order for in-place upgrades. When you **build new servers**, install Package Manager first: it's the package source for Workbench and Connect.
+:::
+
+::: {.card}
+[Publishing tools]{.label}
+
+Users' tools need upgrades too. Connect 2026.10 asks for **rsconnect 1.8.0+** and **rsconnect-python 1.28.1+**. Check the Breaking section for others.
+:::
+
+::: {.card}
+[Integrations]{.label}
+
+Test the connections **between** products on staging: publishing from Workbench to Connect, and installing from Package Manager in both.
+:::
+
+::: {.card}
+[HA and Kubernetes]{.label}
+
+Every node runs the **same version**: no mixed clusters. On Kubernetes, the Helm chart version picks the product version (`appVersion`), unless you set `image.tag`.
+:::
+
+::::::
+
+::: notes
+Sources:
+
+- Package Manager first: the OS and product upgrade how-to guide, Phase 1 ("Package Manager is installed first to configure it as the default repository source for both Workbench and Connect").
+- Client versions: Connect 2026.10.0 release notes, Breaking section.
+- Same version on every node: Connect upgrade docs ("You must upgrade all nodes; do not run different versions of Connect in one environment"), Workbench load-balancing docs, and Package Manager HA docs.
+- Helm: the rstudio/helm README. The chart version describes the chart, and the product version is in `appVersion`. The image tag defaults to `{appVersion}-{os}`.
+
+There's no published compatibility matrix between Workbench, Connect, and Package Manager. If a customer asks, the honest answer is "keep them all current and test them together on staging."
+:::
+
+## 6 ways not to upgrade, and what to do instead
+
+::: {.recap}
+
+| Common trap | What goes wrong | What helps |
+|---|---|---|
+| **Never upgrading**: "if it ain't broke…" | You fall out of the 18-month support window, and the eventual upgrade is one giant jump | A regular, boring upgrade cadence. Know your support dates. |
+| **YOLO**: no staging, no backups | Upgrades change the database, and there's no downgrade. Without a backup, there's no way back. | Staging with production-sized data, and tested backups (including encryption keys) |
+| **In-place OS upgrade** | New system libraries break R, Python, and compiled packages, sometimes months later | A new server: migrate, then rebuild packages and caches |
+| **Forgetting maintenance** | Certificates and licenses expire, and users get locked out | A calendar and monitoring for certs, licenses, and patching |
+| **Skipping the release notes** | A breaking change or removed setting stops a service, or quietly changes behavior | Skim the notes since your version, especially Breaking and Deprecated |
+| **Surprise!**: no notice, no testing | Users lose work mid-session, and broken content goes unnoticed | Version holds, a maintenance window, a heads-up to users, and a smoke test |
+
+: {tbl-colwidths="[24,40,36]"}
+
+:::
+
+## Recap: User testing
+
+A good starter list to run on **staging** before production:
+
+:::::: {.card-grid}
+
+::: {.card}
+[Workbench · developers]{.label}
+
+- Log in with your real sign-in method (SSO, LDAP, ...)
+- Start a session in **each IDE** you use
+- Open an existing project and restore its `renv` / venv
+- Resume a suspended session
+- Launch a job (Slurm / Kubernetes, if used)
+:::
+
+::: {.card}
+[Connect · publishers & viewers]{.label}
+
+- Publish new content, and redeploy an existing item
+- Open your **most-used** apps, APIs, and reports
+- Run a scheduled report, and check the email
+- Test content that uses data connections or OAuth integrations
+:::
+
+::: {.card}
+[Package Manager]{.label}
+
+- Install R **and** Python packages from each repo
+- Confirm you get binaries for the right OS
+- Check curated, blocked, and authenticated repos
+- Run a Git builder
+:::
+
+::: {.card}
+[Admins]{.label}
+
+- Users, groups, and permissions look right
+- License status and health checks pass
+- Logs are clean: no new errors or deprecation warnings
+- Data sources and integrations connect
+:::
+
+::::::
+
+::: {.lesson}
+Once it's written down, rerunning it gets quick. Ask 2–3 power users to test their real work on staging. They know what "normal" looks like. You can automate the basics with [VIP](https://github.com/posit-dev/vip).
+:::
+
+::: notes
+Turn this into the team's upgrade runbook. Each upgrade, the list gets better: anything that broke last time becomes a new line.
+
+VIP is Posit's open-source test suite for verifying Posit Team installations. It runs basic checks against Workbench, Connect, and Package Manager: `uv tool install posit-vip`, then `vip verify`.
+:::
+
+## You don't have to do this alone
+
+:::::: {.card-grid}
+
+::: {.card}
+[Posit Support]{.label}
+
+Send us your plan **before** a big upgrade. Share your versions and we'll take a look.
+:::
+
+::: {.card}
+[Your Posit team]{.label}
+
+Ask your account team to review your upgrade plan, or to help with an OS migration.
+:::
+
+::: {.card}
+[Posit Academy]{.label}
+
+"Care and Feeding of your Posit Products": a ~30 minute course on keeping your servers healthy.
+:::
+
+::: {.card}
+[Take this with you]{.label}
+
+The slides, including the **cheat-sheet appendix** with all the commands, are on GitHub (link in the footer).
+:::
+
+::::::
+
+## Thank you! 🎊
+
+![](/img/deploying-new-release.jpg){fig-align="center" width=53%}
+
+::: {style="text-align: center;"}
+**Questions?**
+
+Lisa Anders · <lisa.anders@posit.co>
+:::
+
+::: notes
+Press **C** for confetti 🎉 (it bursts from wherever the mouse pointer is).
+:::
+
+## Resources
+
+- How to upgrade and/or migrate Posit Team: <https://docs.posit.co/how-to-guides/upgrade-os-and-product/>
+- Supported versions and end-of-support dates: <https://docs.posit.co/supported-versions/>
+- Upgrade guides: [Workbench](https://docs.posit.co/ide/server-pro/admin/upgrade/upgrade.html) · [Connect](https://docs.posit.co/connect/admin/upgrade/) · [Package Manager](https://docs.posit.co/rspm/admin/server-management.html#upgrading)
+- Backups: [Workbench](https://docs.posit.co/ide/server-pro/admin/server_management/backup_guide.html) · [Connect](https://docs.posit.co/connect/admin/server-management/backups/) · [Package Manager](https://docs.posit.co/rspm/admin/server-management.html#backups)
+- Release notes: [Workbench](https://docs.posit.co/ide/news/) · [Connect](https://docs.posit.co/connect/news/) · [Package Manager](https://docs.posit.co/rspm/news/)
+- Platform support: <https://docs.posit.co/platform-support.html>
+- Take the Academy "Care and Feeding of your Posit Products" course (~30 min): <https://academy.posit.co/onboarding-care-and-feeding> 
+
+# Appendix: cheat sheet {background-color="#17212b"}
+
+Technical details and commands, for questions after the talk.
+
+## Cheat sheet: which version am I on?
+
+::: {.panel-tabset}
+
+### Operating system
+
+```bash
+cat /etc/os-release        # any distribution: NAME and VERSION, e.g. "Ubuntu 22.04" or "RHEL 9.4"
+hostnamectl                # OS, kernel, and architecture in one place (systemd)
+cat /etc/redhat-release    # RHEL, Rocky, Alma
+lsb_release -a             # Ubuntu / Debian
+uname -r                   # kernel version
+```
+
+Is your OS still supported? Check [Platform support](https://docs.posit.co/platform-support.html).
+
+### Posit products
+
+```bash
+sudo rstudio-server version                     # Workbench
+sudo /opt/rstudio-connect/bin/connect --version # Connect
+cat /opt/rstudio-pm/VERSION                     # Package Manager
+```
+
+Connect also shows its version in the web interface: **System** → **Info**.
+
+Is your version still supported? Check [Supported versions](https://docs.posit.co/supported-versions/): each release is supported for 18 months.
+
+### Pro Drivers
+
+```bash
+dpkg -s rstudio-drivers | grep Version   # Ubuntu / Debian
+rpm -q rstudio-drivers                   # RHEL / SUSE
+
+odbcinst -q -d                           # which ODBC drivers are registered
+odbcinst -j                              # where odbcinst.ini and odbc.ini are
+```
+
+Posit recommends upgrading the drivers "with at least the same frequency as other Posit products." They install to `/opt/rstudio-drivers/`. See [Pro Drivers installation](https://docs.posit.co/data-sources/admin/pro-drivers/installation.html).
+
+### R and Python
+
+```bash
+ls /opt/R                  # R versions installed by the admin
+ls /opt/python             # Python versions installed by the admin
+```
+
+These are the default install locations from Posit's install guides. Yours may be different.
+
+:::
+
+**Know your dates:** <https://docs.posit.co/supported-versions/>
+
+::: {.lesson}
+Handy to have before you plan an upgrade: they tell you which release notes matter and whether you need a new server.
+:::
+
+::: notes
+Sources: Workbench CLI reference (`version`: "Reports the current version of the server and exits"), Connect server management docs ("Determine version installed"), Package Manager server management docs (`cat /opt/rstudio-pm/VERSION`). Checked 2026-12-14.
+
+Pro Drivers: the package is `rstudio-drivers` and installs to /opt/rstudio-drivers/ (Pro Drivers installation docs). `dpkg -s` / `rpm -q` are the standard package-manager queries, and `odbcinst` comes with unixODBC (`odbcinst -j` is in the Pro Drivers troubleshooting docs).
+
+`/etc/os-release`, `hostnamectl`, and `uname` are standard Linux. The /opt/R and /opt/python paths are where Posit's R and Python install instructions put them.
+:::
+
+## Cheat sheet: lock your versions
+
+Connect and Package Manager hold their package at install "to prevent unintended upgrades." For Workbench, the hold is an **optional** documented step, so it's worth a quick check.
+
+```bash
+# Ubuntu / Debian
+sudo apt-mark hold rstudio-server rstudio-connect rstudio-pm
+apt-mark showhold
+
+# RHEL
+sudo dnf install 'dnf-command(versionlock)'
+sudo dnf versionlock add rstudio-server rstudio-connect rstudio-pm
+sudo dnf versionlock list
+```
+
+Then upgrade **on purpose**:
+
+```bash
+sudo apt-mark unhold rstudio-server
+sudo apt-get update
+sudo apt-get install rstudio-server=<VERSION>
+sudo apt-mark hold rstudio-server
+```
+
+## Cheat sheet: backups
+
+::: {.panel-tabset}
+
+### Workbench
+
+```bash
+sudo rstudio-server suspend-all   # suspend sessions if backing up user state
+sudo rstudio-server stop
+# back up:
+#   /etc/rstudio/
+#   /var/lib/rstudio-server/       (SQLite DB rstudio.sqlite + secure-cookie-key)
+#   /var/lib/rstudio-launcher/
+#   /var/log/rstudio/rstudio-server/   /var/log/rstudio/launcher/
+#   ~/.config/rstudio and ~/.local/share/rstudio for each user
+sudo rstudio-server start
+```
+
+PostgreSQL: follow PostgreSQL's own backup docs (e.g. `pg_dump`).
+
+Guide: [Workbench backup guide](https://docs.posit.co/ide/server-pro/admin/server_management/backup_guide.html)
+
+### Connect
+
+```bash
+sudo systemctl stop rstudio-connect
+sudo tar cvpzf /mnt/backups/rstudio-connect.tar.gz /var/lib/rstudio-connect
+sudo cp -a /etc/rstudio-connect/rstudio-connect.gcfg /mnt/backups/
+sudo -u postgres pg_dump connect > connect-backup.sql   # if using PostgreSQL
+sudo systemctl start rstudio-connect
+```
+
+Guide: [Connect backups](https://docs.posit.co/connect/admin/server-management/backups/)
+
+### Package Manager
+
+```bash
+sudo systemctl stop rstudio-pm
+# back up:
+#   /etc/rstudio-pm/
+#   /var/lib/rstudio-pm/    (incl. ALL files in db/ because of the WAL file)
+#   /var/lib/rstudio-pm/persistent/encryption/rstudio-pm.key
+#   any customized storage locations, and S3 if you use it
+sudo systemctl start rstudio-pm
+```
+
+Guide: [Package Manager backups](https://docs.posit.co/rspm/admin/server-management.html#backups)
+
+:::
+
+::: {.horror}
+[Back up the encryption key, every product]{.label}
+
+| Product | Key file (default) |
+|---|---|
+| Workbench | `/var/lib/rstudio-server/secure-cookie-key` |
+| Connect | `/var/lib/rstudio-connect/db/secret.key` |
+| Package Manager | `/var/lib/rstudio-pm/persistent/encryption/rstudio-pm.key` |
+
+Lose the key, and **everything encrypted with it can't be decrypted**: passwords in the config files, Connect's content environment variables, Package Manager's Git credentials. Package Manager won't even show an error: it makes a new key and starts normally.
+:::
+
+::: notes
+Workbench: `rstudio-server encrypt-password` encrypts with the secure-cookie-key (Workbench encryption docs). Connect: the encryption key docs say encrypted configuration values and content environment variables are lost. Package Manager: the encryption appendix says it silently generates a new key, and a stored Git credential can't be reconstructed.
+
+On load-balanced or HA setups, every node needs the same key.
+:::
+
+## Cheat sheet: upgrade commands
+
+::: {.panel-tabset}
+
+### Workbench
+
+```bash
+sudo rstudio-server active-sessions      # who will be affected?
+sudo rstudio-server suspend-all          # save session state
+sudo rstudio-server offline              # no new sessions during the upgrade
+
+# Ubuntu / Debian                        # RHEL
+sudo apt-mark unhold rstudio-server      # sudo dnf versionlock delete rstudio-server
+sudo apt-get update                      # sudo dnf install rstudio-server-<VERSION>
+sudo apt-get install rstudio-server=<VERSION>
+sudo apt-mark hold rstudio-server        # sudo dnf versionlock add rstudio-server
+
+sudo rstudio-server restart
+sudo rstudio-server online
+```
+
+[Upgrade guide](https://docs.posit.co/ide/server-pro/admin/upgrade/upgrade.html) · [Release notes](https://docs.posit.co/ide/news/)
+
+### Connect
+
+```bash
+# Ubuntu / Debian
+sudo apt-mark unhold rstudio-connect
+sudo apt update
+sudo apt upgrade rstudio-connect
+sudo apt-mark hold rstudio-connect
+
+# RHEL
+sudo dnf versionlock delete rstudio-connect
+sudo dnf makecache
+sudo dnf upgrade rstudio-connect
+sudo dnf versionlock add rstudio-connect
+```
+
+[Upgrade guide](https://docs.posit.co/connect/admin/upgrade/) · [Release notes](https://docs.posit.co/connect/news/)
+
+### Package Manager
+
+```bash
+sudo rspm offline                        # optional: stop installs during the upgrade
+
+# Ubuntu / Debian
+sudo apt-mark unhold rstudio-pm
+sudo apt-get update
+sudo apt-get upgrade rstudio-pm=<VERSION>
+sudo apt-mark hold rstudio-pm
+
+# RHEL
+sudo dnf versionlock delete rstudio-pm
+sudo dnf upgrade rstudio-pm-<VERSION>
+sudo dnf versionlock add rstudio-pm
+
+sudo rspm online
+```
+
+[Upgrade guide](https://docs.posit.co/rspm/admin/server-management.html#upgrading) · [Release notes](https://docs.posit.co/rspm/news/)
+
+:::
+
+::: notes
+Commands are from each product's upgrade docs (checked 2026-11-25). Workbench: "The offline mode keeps users from trying to start new sessions while you're doing the upgrade." The Package Manager offline/online lines are optional; its upgrade docs don't require them.
+
+SLES uses zypper (removelock, update, addlock): see each guide.
+:::
+
+## Cheat sheet: test after every upgrade
+
+::: {.panel-tabset}
+
+### Workbench
+
+```bash
+sudo rstudio-server status
+sudo rstudio-launcher status
+```
+
+Then log in and start a session in **each IDE** (RStudio, Positron, VS Code, Jupyter).
+
+### Connect
+
+```bash
+curl -I http://<server>:3939/__ping__          # HTTP 200
+sudo systemctl status rstudio-connect
+sudo tail -n 50 /var/log/rstudio/rstudio-connect/rstudio-connect.log
+```
+
+Then publish something, open key apps and APIs, and run a scheduled report.
+
+### Package Manager
+
+```bash
+rspm check-config --config /etc/rstudio-pm/rstudio-pm.gcfg
+curl -I http://<server>:4242/__cluster-health__
+sudo tail -n 50 /var/log/rstudio/rstudio-pm/rstudio-pm.log
+```
+
+Then install a package from each repo, R and Python.
+
+### Automate it
+
+```bash
+uv tool install posit-vip
+vip install
+vip verify --package-manager-url <product-url>
+vip report
+```
+
+[VIP on GitHub](https://github.com/posit-dev/vip): Posit's open-source test suite for verifying Posit Team installs.
+
+:::
+
+::: {.lesson}
+VIP covers the basics. Pair it with the [user-testing list](#recap-user-testing) for real users and real content.
+:::
+
+## Cheat sheet: migrating to a new server
+
+::: {.panel-tabset}
+
+### Workbench (users)
+
+Users delete `~/R` and `~/.local/lib/python3.*`, then rebuild project environments:
+
+```r
+unlink("renv/library", recursive = TRUE)
+.rs.restartR()
+renv::restore(rebuild = TRUE)
+```
+
+```bash
+source .venv/bin/activate
+python -m pip freeze > requirements-freeze.txt
+deactivate
+rm -rf .venv/
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip wheel setuptools
+python -m pip install -r requirements-freeze.txt
+```
+
+### Connect
+
+```bash
+sudo systemctl stop rstudio-connect
+sudo rsync -a /var/lib/rstudio-connect/ newserver:/var/lib/rstudio-connect
+```
+
+"If the Linux OS changed and the content runtime cache was not cleared, **content fails to render**."
+
+Connect's migration guide: "Do not upgrade Connect while performing any of these migration tasks. Perform a software upgrade first, then begin your migration."
+
+### Package Manager
+
+```bash
+rspm evict --type=clear    # before migrating: clear caches
+sudo systemctl stop rstudio-pm
+```
+
+Must carry over: the encryption key, the **entire** packages storage class ("Copying only part of it is worse than not copying it at all"), and Git build logs.
+
+Don't carry over: the cache and mirrored CRAN/PyPI storage.
+
+:::
+
+Guides: [Upgrade OS and migrate Posit Team](https://docs.posit.co/how-to-guides/upgrade-os-and-product/) · [Workbench backup guide](https://docs.posit.co/ide/server-pro/admin/server_management/backup_guide.html) (covers what to copy for a migration) · [Connect migration](https://docs.posit.co/connect/admin/server-management/migration/) · [Package Manager migration](https://docs.posit.co/rspm/admin/server-management.html#migration)
+
+
+
+## Cheat sheet: database passwords
+
+Moving to PostgreSQL, or changing the database password? Store the password **encrypted** in the config file.
+
+::: {.panel-tabset}
+
+### Workbench
+
+```bash
+sudo rstudio-server encrypt-password
+# prints "Encrypting with key from /var/lib/rstudio-server/secure-cookie-key"
+```
+
+[Database migration](https://docs.posit.co/ide/server-pro/admin/database/migration.html) · [Encrypting configuration values](https://docs.posit.co/ide/server-pro/admin/hardening/encryption.html#step-re-encrypt-configuration-values)
+
+### Connect
+
+```bash
+sudo /opt/rstudio-connect/bin/rscadmin encrypt-config-value
+```
+
+[Database migration](https://docs.posit.co/connect/admin/database/migration/) · [rscadmin CLI](https://docs.posit.co/connect/admin/appendix/cli/#rscadmin)
+
+### Package Manager
+
+```bash
+sudo rspm encrypt
+```
+
+[Database migration](https://docs.posit.co/rspm/admin/migration.html) · [PostgreSQL setup](https://docs.posit.co/rspm/admin/database.html#database-postgres) · [Encrypting settings](https://docs.posit.co/rspm/admin/appendix/encryption.html#package-manager-encrypt)
+
+:::
+
+::: {.lesson}
+The encrypted value only works with **that server's encryption key**. Moving servers? Bring the key, or encrypt the password again on the new server.
+:::
+
+## Cheat sheet: licenses, certificates, and monitoring
+
+::: {.panel-tabset}
+
+### Licenses
+
+```bash
+sudo rstudio-server license-manager status                 # Workbench
+sudo /opt/rstudio-connect/bin/license-manager status       # Connect
+sudo /opt/rstudio-pm/bin/license-manager status            # Package Manager
+```
+
+Workbench warns users within 15 days of expiry. Most procurement cycles need more lead time than that.
+
+Moving a license? **Deactivate it first:** `license-manager deactivate`
+
+### Certificates
+
+```bash
+# When does it expire?
+openssl x509 -enddate -noout -in /etc/rstudio/your_domain_name.crt
+```
+
+| Product | Configured in |
+|---|---|
+| Workbench | `/etc/rstudio/rserver.conf`: `ssl-certificate=`, `ssl-certificate-key=` |
+| Connect | `/etc/rstudio-connect/rstudio-connect.gcfg`: `[HTTPS] Certificate`, `Key` |
+| Package Manager | `/etc/rstudio-pm/rstudio-pm.gcfg`: `[HTTPS] Certificate`, `Key` |
+
+⚠️ Package Manager's `HTTPS.Permanent` turns on HSTS for 30 days. If the certificate then expires, **browsers won't let users fall back to HTTP**.
+
+### Monitoring
+
+```bash
+# Workbench: set server-health-check-enabled=1 in rserver.conf, then:
+curl http://<server>:8787/health-check     # includes license-days-left
+
+# Connect
+curl -I http://<server>:3939/__ping__
+
+# Package Manager (/__ping__ does NOT reflect license state)
+curl -I http://<server>:4242/__api__/status    # HTTP 402 = no valid license
+rspm check-config                              # PASS/FAIL incl. license + DB
+```
+
+:::
