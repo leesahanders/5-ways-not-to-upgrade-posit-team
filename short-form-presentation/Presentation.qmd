@@ -1,5 +1,5 @@
 ---
-title: "5 ways not to upgrade Posit Team"
+title: "6 ways not to upgrade Posit Team"
 subtitle: "…and what to do instead"
 author: "Lisa Anders"
 title-slide-attributes:
@@ -31,6 +31,22 @@ filters:
 editor: source
 ---
 
+## Outline {visibility="hidden"}
+
+| # | Section | Slides |
+|---|---|---|
+| 2–3 | Touch base | Easy, painless upgrades · Quick poll |
+| 4–5 | Why upgrade (the pitch) | What's in it for you? · Key releases by month |
+| 6–8 | Why it's hard | Around the products · Inside the products · 6 ways not to upgrade |
+| 9 | The big takeaway | Three habits (free staging server, regular cadence, real testing) |
+| 10–11 | Best practices & UAT | A good upgrade, start to finish · User-testing checklist |
+| 12–14 | You're not alone | You don't have to do this alone · Resources · Thank you / Questions |
+| — | Appendix | Cheat sheets · Validated environments: resources |
+
+::: notes
+Hidden planning slide: it doesn't show in the presentation. Slide numbers match the on-screen numbers (the title slide is 1). Update this table if the order changes.
+:::
+
 ## Easy, painless upgrades
 
 :::::: {.flow}
@@ -40,7 +56,7 @@ editor: source
 
 ![](/img/upgrades.jpg)
 
-Upgrades are scary and overwhelming. 
+Upgrades feel scary and overwhelming.
 :::
 
 ::: {.flow-arrow}
@@ -58,18 +74,16 @@ Upgrades are planned, tested, and boring.
 ::::::
 
 ::: {.goal}
-**My goal:** help you go forth and upgrade **with confidence**. We'll look at six common ways upgrades go wrong, and what helps instead.
+**My goal:** help you go forth and upgrade **with confidence**. We'll look at why upgrading is worth it, why it can still be hard (including six common ways it goes wrong), and what a good upgrade looks like, from start to finish.
 :::
 
 ::: notes
 Press the S key (or use the Navigation Menu) to show the speaker view.
 
-Welcome! Today is a tour of the upgrade mistakes I've seen (and maybe made). Each one comes with what goes wrong and what to do instead.
-
-I'm one of Posit's onboarding engineers. I've helped a lot of teams install, and a lot of teams recover. Today is a tour of the ways upgrades go wrong. Every story in here really happened (details changed to protect the innocent).
+I'm one of Posit's onboarding engineers. I've helped a lot of teams install, and a lot of teams recover. Today is a tour of the ways upgrades go wrong.
 :::
 
-## Quick poll 🗳️
+## Quick poll
 
 ### When did you last upgrade your Posit products?
 
@@ -94,14 +108,16 @@ I'm one of Posit's onboarding engineers. I've helped a lot of teams install, and
 ::::::
 
 ::: {.aside-note}
-**Not sure which version you're on?** OS: `cat /etc/os-release`. Products: `rstudio-server version`, `/opt/rstudio-connect/bin/connect --version`, `cat /opt/rstudio-pm/VERSION`. Know your dates: [https://docs.posit.co/supported-versions/](https://docs.posit.co/supported-versions/) More in the [cheat sheet](#cheat-sheet-which-version-am-i-on).
+**Not sure which version you're on?** OS: `cat /etc/os-release`. Products: `rstudio-server version`, `/opt/rstudio-connect/bin/connect --version`, `cat /opt/rstudio-pm/VERSION`. Know your dates: [https://docs.posit.co/supported-versions/](https://docs.posit.co/supported-versions/). More in the [cheat sheet](#cheat-sheet-which-version-am-i-on).
 :::
 
 ::: notes
-Run this as a webinar poll if the platform has one, otherwise ask people to answer in chat. Come back to the results in section 1: if lots of people answered C or D, that section is for them.
+Run this as a webinar poll if the platform has one, otherwise ask people to answer in chat. Come back to the results on the Key releases slide: if lots of people answered C or D, there's a lot in there for them.
+
+So I'm Lisa I'm from the onboarding team and I'm just curious where we are all starting today, feel free to talk out loud or drop your answer in the chat. I'll also ask that if you have a particular question or challenge and yo uwant to go ahead and drop it in the chat please do, otherwise I'm going to try to rush through these slides so we can really talk about what's hard about upgrades and see if I can help make it easier. 
 :::
 
-## Why upgrade? 
+## What's in it for you? 
 
 Upgrades aren't only about avoiding problems. They bring good stuff too:
 
@@ -134,125 +150,129 @@ That bug you reported or worked around may already be fixed.
 ::::::
 
 ::: {.lesson}
-**Need to convince a change board?** What's new since your version is often a stronger case than the risks of waiting. Release notes: [Workbench](https://docs.posit.co/ide/news/) · [Connect](https://docs.posit.co/connect/news/) · [Package Manager](https://docs.posit.co/rspm/news/)
-:::
+**Need to convince a change board?** What's new since your version is often a stronger case than the risks of waiting. 
 
-## Making upgrades routine
-
-![](/img/aint-broke-dont-fix-it.jpg){fig-align="center" width=45%}
-
-- **Upgrade on a regular cadence** (e.g., quarterly), so each upgrade is small and (ideally) boring
-- Practice makes the process routine: runbook, staging, backups, testing
-- Know your dates: <https://docs.posit.co/supported-versions/>
-
-## A good upgrade, start to finish
-
-:::::: {.timeline}
-
-::: {.step}
-[~4 weeks out]{.label}
-
-**Plan**
-
-- Pick a target version (latest patch)
-- Skim the release notes since your version, Breaking and Deprecated first
-- Check supported versions
-:::
-
-::: {.step}
-[~2 weeks out]{.label}
-
-**Rehearse**
-
-- Back up, then upgrade **staging** on a copy of prod data
-- Run the user-testing list
-- Take notes as you go. They become next time's runbook.
-:::
-
-::: {.step}
-[~1 week out]{.label}
-
-**Announce**
-
-- Maintenance window
-- What's new for users
-- Who to contact
-:::
-
-::: {.step}
-[Upgrade day]{.label}
-
-**Upgrade**
-
-- Stop services, back up
-- Unhold, upgrade, hold again
-- Smoke test, send the all-clear
-:::
-
-::: {.step}
-[The day after]{.label}
-
-**Watch**
-
-- Check the logs
-- Someone on call
-- Note what to improve next time
-:::
-
-::::::
-
-::: {.aside-note}
-**Running HA or Kubernetes?** Upgrade every node together (no mixed versions), and remember the Helm chart has its own version: the product version is its `appVersion`.
+Release notes: [Workbench](https://docs.posit.co/ide/news/) · [Connect](https://docs.posit.co/connect/news/) · [Package Manager](https://docs.posit.co/rspm/news/)
 :::
 
 ::: notes
-Each of the six ways on the recap slide matches a step of this timeline: release notes and never upgrading (Plan), YOLO (Rehearse), Surprise (Announce and Watch), OS upgrades and maintenance (Upgrade day).
+So what's in it for you to upgrade. I'll start with the pitch. Not just that we'll better be able to help you being inside the support window, and you'll have patches for the latest vulnerabilities, but it really does come with new features capabilities that otherwise you and your users would be missing out on. One of the big focuses right now, in addition to everything, is adding more and new governance features, LLM support, Positron capability. If I had to pick a top 3:
 
-The commands for each step are in the cheat-sheet appendix at the end.
+1. **Governance and security:** SCIM user provisioning in Connect (2026.05), Package Manager blocking by CVSS score (2025.09) and the minimum-age cooldown (2026.06), and audit logging for credential access (Connect 2026.07).
+2. **AI:** Posit Assistant in Workbench (2026.04, air-gapped since 2026.09), and Connect's built-in MCP server (2026.10) and AI Gateway (Early Access, 2026.11).
+3. **Positron:** Positron Pro GA in Workbench (2025.09), and you can now upgrade Positron without upgrading Workbench (2026.04).
 :::
 
-## Upgrading more than one product
+## Key releases by month {.scrollable}
 
-:::::: {.card-grid}
+The key highlights from 18 months of releases according to me. Connect ships monthly. Workbench and Package Manager moved to (nearly) monthly releases starting with **2026.04**, so expect more to choose from. 
 
-::: {.card}
-[Order]{.label}
+::: {.panel-tabset}
 
-Posit doesn't require an order for in-place upgrades. When you **build new servers**, install Package Manager first: it's the package source for Workbench and Connect.
+### Workbench
+
+| Release | Security | For users | For admins & platform |
+|---|---|---|---|
+| **2026.11** | — | Git credentials managed for VS Code and Positron | Identity federation with Connect; Posit Assistant through Connect's LLM gateway; faster Kubernetes session starts |
+| **2026.10** | Stronger protection for stored AWS credentials | Agent Activity (Preview): your own AI usage and estimated costs | OpenTelemetry export to multiple endpoints |
+| **2026.09** | — | [Posit Assistant bundled for RStudio Pro, so it works air-gapped]{.hl} | Posit Assistant admin controls; AWS ECR for Kubernetes |
+| **2026.08** | Proxied ports checked against the requesting user | — | Rootless Kubernetes GA; Ubuntu 26 added; Debian 12 dropped |
+| **2026.07** | Idle VS Code and Positron sessions now honor login timeouts | — | Profile changes apply on reload; `--check-config`; Slurm 26.05 |
+| **2026.06** | — | — | Rootless Kubernetes with SCIM / JIT; add / update / delete user CLI; Chronicle (Preview) |
+| **2026.05** | PKCE for OpenID Connect, on by default; encrypted client secrets | — | Several custom OAuth integrations per issuer; images move to `posit/*` |
+| **2026.04** | — | [Posit Assistant and Next Edit Suggestions in RStudio]{.hl} | Upgrade Positron without upgrading Workbench; R 4.6; Debian 13 |
+| **2026.01** | Session RPC cookies revoked when a session ends or a user is locked | Managed credentials in Workbench Jobs | Custom OAuth managed credentials; enforced Positron settings |
+| **2025.09** | CSRF protection extended (2025.09.2) | [Positron Pro GA]{.hl}; new homepage | JIT group provisioning; Prometheus metrics GA; RHEL 10 added; Ubuntu 20.04 dropped |
+
+: {tbl-colwidths="[10,30,30,30]"}
+
+### Connect
+
+| Release | Security | For users | For admins & platform |
+|---|---|---|---|
+| **2026.11** | CVE fixes (2026.11.0 and .1); user and group APIs enforce read permissions | [AI Gateway (Early Access)]{.hl} | Permissions editor for every role; process management API |
+| **2026.10** | Users must consent to OAuth clients; password self-registration off by default | [Built-in MCP server for AI agents]{.hl}; archive content | Requires rsconnect 1.8.0+, rsconnect-python 1.28.1+, and Git 2.31+ |
+| **2026.09** | Older TLS ciphers (RSA key exchange, 3DES) removed | In-app notifications | Custom Publisher permissions; restrict runtime versions |
+| **2026.08** | Server header no longer shows the version | Browser console for MCP servers | Identity federation on by default |
+| **2026.07** | `/server_settings` no longer public; audit events for credential access | Trusted publishing from CI/CD; Reviewer role | Active Directory nested groups; SSSD for run-as-current-user |
+| **2026.06** | — | AWS Workload Identity; Node.js GA | Run-as-current-user GA; R off by default on new installs; Debian 12 dropped |
+| **2026.05** | — | Authenticated Package Manager repos | [SCIM v2.0 provisioning]{.hl}; Ubuntu 26.04 |
+| **2026.04** | — | MCP servers auto-detected; Node.js (Early Access) | New off-host (Kubernetes) implementation |
+| **2026.03** | — | Content Settings panel and Usage tab; Azure Workload Identity | Execution environments managed through Helm values |
+| **2026.02** | — | OAuth 2.1 for MCP clients; Vault, OpenAI, Anthropic integrations | OpenTelemetry export; ARM64 (Ubuntu 24.04, RHEL 10) |
+| **2026.01** | PKCE for OAuth2 / OIDC sign-in, on by default | — | Service tokens that don't use a license seat |
+| **2025.12** | Input-sanitization fixes | Faster Python builds | Limit who can use each OAuth integration; Debian 13 |
+| **2025.11** | — | Panel apps; Gallery replaces Jumpstart examples | New Prometheus metrics; SLES 15 SP7 |
+| **2025.10** | — | — | PostgreSQL 17 |
+| **2025.09** | CVE fixes | uv pip is the default Python installer; new content list | Run-as-current-user (Early Access); RHEL 10 |
+| **2025.07** | CVE fix | Several OAuth integrations per content item; Vertex AI | Off-host images and runtimes must match |
+| **2025.06** | CVE fixes | Azure OpenAI integration; schedule end dates; plumber2 APIs | Non-root off-host execution; NFS and PVC mounts; Ubuntu 20.04 dropped |
+
+: {tbl-colwidths="[10,30,30,30]"}
+
+### Package Manager
+
+| Release | Security | For users | For admins & platform |
+|---|---|---|---|
+| **2026.11** | Critical file-read fix (2026.11.2); CVE fixes; log files now `0600` | Package Requests (experimental) | R 3.6 no longer supported |
+| **2026.10** | Curated Bioconductor; audit log for authenticated-repo access | — | openSUSE 15.6 / SLES 15 SP6 dropped; readiness probes move to `/__cluster-health__` |
+| **2026.09** | Allowlist for Git builder hosts | AI agent plugins GA | Git credentials need a new token scope |
+| **2026.08** | SBOMs for portable binaries | Bioconductor binaries; portable Linux binaries GA | — |
+| **2026.06** | [Block package versions until they reach a minimum age]{.hl} | AI agent plugins (experimental); redesigned homepage | `rspm check-config`; `/__cluster-health__`; Debian 12 binaries no longer updated |
+| **2026.05** | Curated VS Code extensions | Redesigned search and package pages | Ubuntu 26.04 and R 4.6 binaries |
+| **2026.04** | Require SSO for the whole UI; token management UI | VS Code extensions (Open VSX) | Debian 13 binaries |
+| **2025.12** | Git builders can use OAuth2 federated or GitHub App credentials | MCP server for AI assistants | ARM64 server install; SLES 15 SP7; storage audit off by default |
+| **2025.09** | [Block packages by CVSS score]{.hl} | ARM64 CRAN binaries | [SSO with OpenID Connect]{.hl}; RHEL 10 added; Ubuntu 20.04 dropped |
+
+: {tbl-colwidths="[10,30,30,30]"}
+
 :::
-
-::: {.card}
-[Publishing tools]{.label}
-
-Users' tools need upgrades too. Connect 2026.10 asks for **rsconnect 1.8.0+** and **rsconnect-python 1.28.1+**. Check the Breaking section for others.
-:::
-
-::: {.card}
-[Integrations]{.label}
-
-Test the connections **between** products on staging: publishing from Workbench to Connect, and installing from Package Manager in both.
-:::
-
-::: {.card}
-[HA and Kubernetes]{.label}
-
-Every node runs the **same version**: no mixed clusters. On Kubernetes, the Helm chart version picks the product version (`appVersion`), unless you set `image.tag`.
-:::
-
-::::::
 
 ::: notes
-Sources:
+But it really is worth it to upgrade. Here is a table where I'm pulling out some of the key releases that really stand out just to me, obviously there is a lot more than this. If I only highlight two per product:
 
-- Package Manager first: the OS and product upgrade how-to guide, Phase 1 ("Package Manager is installed first to configure it as the default repository source for both Workbench and Connect").
-- Client versions: Connect 2026.10.0 release notes, Breaking section.
-- Same version on every node: Connect upgrade docs ("You must upgrade all nodes; do not run different versions of Connect in one environment"), Workbench load-balancing docs, and Package Manager HA docs.
-- Helm: the rstudio/helm README. The chart version describes the chart, and the product version is in `appVersion`. The image tag defaults to `{appVersion}-{os}`.
+- **Workbench:** Positron Pro GA (2025.09), and Posit Assistant (2026.04, air-gapped in 2026.09).
+- **Connect:** SCIM provisioning (2026.05), and the built-in MCP server (2026.10) with the AI Gateway (2026.11).
+- **Package Manager:** SSO with OpenID Connect (2025.09), and supply-chain protection: block by CVSS score (2025.09) plus the minimum-age cooldown (2026.06).
 
-There's no published compatibility matrix between Workbench, Connect, and Package Manager. If a customer asks, the honest answer is "keep them all current and test them together on staging."
+Source: each product's release notes, checked 2026-12-14. The newest releases are Workbench 2026.11.1, Connect 2026.11.1, and Package Manager 2026.11.2. No 2026.12 releases yet.
+
+Release cadence, from the release history (the notes don't announce it): Connect ships monthly (there was no 2025.08). Workbench has shipped every month since 2026.04; before that, about every four months (2025.05, 2025.09, 2026.01). Package Manager has shipped almost every month since 2026.04 (no 2026.07); before that 2025.04, 2025.09, 2025.12.
+
+Workbench's release notes don't list CVE IDs, so its Security column shows hardening items instead.
+
+License tier: Package Manager's Package Requests needs an Enhanced or Advanced license.
+
+Pick one row per product to talk through, based on the poll results. Everything else is reference.
+:::
+
+## {#around-the-products data-state="full-image" background-image="img/upgrade-around-the-products.png" background-size="contain" background-color="#ffffff"}
+
+::: notes
+But upgrades really can be hard. And I wanted to  capture and validate that. And there can be a lot of reasonsfor why, every customer runs into different challenges in my experience, but the biggest contributor is just how complex it is. This image is just everything outside of the products. These are all the moving parts that exist independent to the actual software. All of these matter and have their own upgrade cadence, but you can also learn interesting lessons about cross-product interoperability while going through an upgrade which can make it harder to upgrade next time. And if we zoom in to just the products....
+
+Start outside the products: the network they sit on, the Linux platform, runtimes and client tools, security hardening, sign-in, and data connections. All of this has to be the same in staging and production.
+
+Then the Promote arrow: test in staging (UAT + VIP), then promote. Production is the same setup, so whatever passed in staging should pass there.
+
+The orange badges show when a feature arrived. If a feature someone wants has a badge newer than their version, that's a reason to upgrade.
+
+Image exported from diagrams/upgrade-around-the-products.drawio. After editing, export again over img/upgrade-around-the-products.png (draw.io: File → Export as → PNG, zoom 200%).
+:::
+
+## {#inside-the-products data-state="full-image" background-image="img/upgrade-inside-the-products.png" background-size="contain" background-color="#ffffff"}
+
+::: notes
+Here we can see just the key infrastrucutre pieces of each product, and there still a lot going on. Between infra choices, feature choices, security choices that can lead vastly different setups by customer. (Validation is its own talk: see the placeholder in the appendix.)
+
+Now zoom into the three products: what each one does, how users sign in to it, its data connections and AI features, and what it stores. The database & storage boxes are what you back up before every upgrade, including the encryption keys.
+
+Image exported from diagrams/upgrade-inside-the-products.drawio. After editing, export again over img/upgrade-inside-the-products.png (draw.io: File → Export as → PNG, zoom 200%).
 :::
 
 ## 6 ways not to upgrade, and what to do instead
+
+<!-- I almost feel like I don't need this slide anymore. Maybe it is moved to the beginning? I'm figuring out the flow and now it doesn't fit. Don't actually do anything to this comment, just leave it.  --> 
 
 ::: {.recap}
 
@@ -262,14 +282,160 @@ There's no published compatibility matrix between Workbench, Connect, and Packag
 | **YOLO**: no staging, no backups | Upgrades change the database, and there's no downgrade. Without a backup, there's no way back. | Staging with production-sized data, and tested backups (including encryption keys) |
 | **In-place OS upgrade** | New system libraries break R, Python, and compiled packages, sometimes months later | A new server: migrate, then rebuild packages and caches |
 | **Forgetting maintenance** | Certificates and licenses expire, and users get locked out | A calendar and monitoring for certs, licenses, and patching |
-| **Skipping the release notes** | A breaking change or removed setting stops a service, or quietly changes behavior | Skim the notes since your version, especially Breaking and Deprecated |
+| **Skipping the release notes** | A breaking change or removed setting stops a service, or quietly changes behavior | Read the notes since your version, especially Breaking and Deprecated |
 | **Surprise!**: no notice, no testing | Users lose work mid-session, and broken content goes unnoticed | Version holds, a maintenance window, a heads-up to users, and a smoke test |
 
 : {tbl-colwidths="[24,40,36]"}
 
 :::
 
-## Recap: User testing
+## The big takeaway: three habits for boring upgrades
+
+:::::: {.card-grid .three}
+
+::: {.card}
+[1 · A staging server]{.label}
+
+Maintain a **free** staging server, so production is only touched after the lessons are learned on staging.
+:::
+
+::: {.card}
+[2 · A regular cadence]{.label}
+
+**Upgrade regularly** (e.g., quarterly), so each upgrade is small.
+:::
+
+::: {.card}
+[3 · Real testing]{.label}
+
+Run the new **VIP** tool, and have key power users do UAT on staging.
+:::
+
+::::::
+
+![](/img/aint-broke-dont-fix-it.jpg){fig-align="center" width=38%}
+
+::: notes
+So let's say that was compelling and you now want to upgrade. If you do want to talk more about it and the product roadmaps we absolutely can, or we can try to have a session with our actual enineering team. ut lets say I've convinced you. And if there is one takeawy from this presentation I want it to be this slide. There three tools in your toolbelt that help you do this: 
+
+- Maintain a **free** staging server so production is only touched after any lessons have been learned on staging
+- **Upgrade regularly** (e.g., quarterly), so each upgrade is small
+- Use the new VIP tool and engage with key power users to perform UAT
+:::
+
+## A good upgrade, start to finish
+
+::::::: {.timeline}
+
+:::: {.step}
+[~4 weeks out]{.label}
+
+**Plan**
+
+- Pick a target version (latest patch)
+- Read the release notes ([Workbench](https://docs.posit.co/ide/news/), [Connect](https://docs.posit.co/connect/news/), [Package Manager](https://docs.posit.co/rspm/news/)) since your version, Breaking and Deprecated first (the built in AI does a good job summarizing for you!)
+- Check [supported versions](https://docs.posit.co/supported-versions/)
+
+::: {.gotcha}
+[⚠ Gotchas]{.label}
+
+- Jump straight to your target, but read **every** set of notes in between
+- OS upgrade? Plan a **new server**, not an in-place upgrade
+:::
+::::
+
+:::: {.step}
+[~3 weeks out]{.label}
+
+**Upgrade staging**
+
+- Back up, then upgrade **staging** on a copy of prod data
+- Smoke test, including the connections **between** products
+- Take notes as you go. They become next time's runbook.
+
+::: {.gotcha}
+[⚠ Gotchas]{.label}
+
+- No downgrade: back up the **encryption keys** with the database
+- Large Connect database? Set metrics retention first
+:::
+::::
+
+:::: {.step}
+[~2 weeks out]{.label}
+
+**Test on staging, then announce**
+
+- **UAT:** power users run the user-testing list on staging
+- Run **VIP** for the automated checks
+- Then announce: maintenance window, what's new, who to contact
+
+::: {.gotcha}
+[⚠ Gotchas]{.label}
+
+- Users' tools may need upgrades too: Connect 2026.10 needs rsconnect 1.8.0+, rsconnect-python 1.28.1+, Git 2.31+
+:::
+::::
+
+:::: {.step}
+[Upgrade day]{.label}
+
+**Upgrade production**
+
+- Stop services, back up
+- Unhold, upgrade, hold again
+- Smoke test, including the connections **between** products, then send the all-clear
+
+::: {.gotcha}
+[⚠ Gotchas]{.label}
+
+- Upgrade to the **exact version** you tested on staging
+- HA / Kubernetes: every node on the same version, images that match. The Helm chart version isn't the product version.
+:::
+::::
+
+:::: {.step}
+[The day after]{.label}
+
+**Watch**
+
+- Check the logs
+- Someone on call
+- Note what to improve next time
+
+::: {.gotcha}
+[⚠ Gotchas]{.label}
+
+- Forgot to hold the package again? The next OS patch run can upgrade it for you
+:::
+::::
+
+:::::::
+
+::: notes
+So here is what a good upgrade looks like. Plan by reading the release notes, upgrade staging, test on staging with real users and VIP, announce, upgrade production, then watch.
+
+Each of the six ways matches a step of this timeline: release notes and never upgrading (Plan), YOLO (Upgrade staging), Surprise (Test on staging, then announce; and Watch), OS upgrades and maintenance (Upgrade production).
+
+History note for the Plan gotcha: in January 2021, Workbench 1.4 (then RStudio Server Pro) needed a PostgreSQL database set up **before** upgrading a load-balanced cluster. It was right there in the release notes.
+
+The commands for each step are in the cheat-sheet appendix at the end.
+
+Sources:
+
+- History note: Workbench 1.4.1103-4 release notes (Jan 2021): "RStudio Server Pro now requires a Postgres database when using its internal load balancer; this database must be set up prior to upgrade from earlier releases." No release notes for the three products say you must upgrade through an intermediate version first. The closest is Package Manager 1.1.2, which required 1.0.6 or later for CRAN support.
+- No downgrade: Connect server management docs ("Rolling a Posit Connect installation back to an older version is not supported"). Workbench downgrades only work with SQLite; Package Manager "will not start" against an upgraded database.
+- Holds: Connect and Package Manager hold their packages at install "to prevent unintended upgrades"; for Workbench the hold is optional.
+- Client versions: Connect 2026.10.0 release notes, Breaking section.
+- Metrics retention: Connect upgrade docs ("consider configuring instrumentation data retention before upgrading") and 2026.03 release notes (set `Metrics.InstrumentationDataRetention` before retrying a failed upgrade on large PostgreSQL databases).
+- Same version on every node: Connect upgrade docs ("You must upgrade all nodes; do not run different versions of Connect in one environment"), Workbench load-balancing docs, and Package Manager HA docs. Off-host images and runtimes must match (Connect 2025.07).
+- Helm: the rstudio/helm README. The chart version describes the chart, and the product version is in `appVersion`.
+- OS upgrades: the Posit Team upgrade how-to guide ("An in-place upgrade of the Linux OS is not recommended").
+
+There's no published compatibility matrix between Workbench, Connect, and Package Manager. If a customer asks, the honest answer is "keep them all current and test them together on staging."
+:::
+
+## User-testing checklist
 
 A good starter list to run on **staging** before production:
 
@@ -283,11 +449,13 @@ A good starter list to run on **staging** before production:
 - Open an existing project and restore its `renv` / venv
 - Resume a suspended session
 - Launch a job (Slurm / Kubernetes, if used)
+- Have multiple users run "heavy" jobs to test for performance issues
 :::
 
 ::: {.card}
 [Connect · publishers & viewers]{.label}
 
+- Log in with your real sign-in method (SSO, LDAP, ...)
 - Publish new content, and redeploy an existing item
 - Open your **most-used** apps, APIs, and reports
 - Run a scheduled report, and check the email
@@ -315,7 +483,9 @@ A good starter list to run on **staging** before production:
 ::::::
 
 ::: {.lesson}
-Once it's written down, rerunning it gets quick. Ask 2–3 power users to test their real work on staging. They know what "normal" looks like. You can automate the basics with [VIP](https://github.com/posit-dev/vip).
+Once it's written down, rerunning it gets quick. Ask 2–3 power users to test their real work on staging. They know what "normal" looks like. You can automate the basics with [VIP](https://posit-dev.github.io/vip/).
+
+VIP is Posit's open-source test suite for verifying Posit Team installations. It runs basic checks against Workbench, Connect, and Package Manager: `uv tool install posit-vip`, then `vip verify`.
 :::
 
 ::: notes
@@ -329,34 +499,77 @@ VIP is Posit's open-source test suite for verifying Posit Team installations. It
 :::::: {.card-grid}
 
 ::: {.card}
-[Posit Support]{.label}
+[Your Posit account team]{.label}
 
-Send us your plan **before** a big upgrade. Share your versions and we'll take a look.
+Planning a big upgrade or an OS migration? Your account team can book a call with a Solutions Engineer to review your plan **before** you start, and help you get ahead of any issues.
 :::
 
 ::: {.card}
-[Your Posit team]{.label}
+[Posit Support]{.label}
 
-Ask your account team to review your upgrade plan, or to help with an OS migration.
+Running into issues? Our [support team](https://docs.posit.co/support.html) is here to help.
 :::
 
 ::: {.card}
 [Posit Academy]{.label}
 
-"Care and Feeding of your Posit Products": a ~30 minute course on keeping your servers healthy.
+[Care and Feeding of your Posit Products](https://academy.posit.co/onboarding-care-and-feeding): a ~30 minute course on keeping your servers healthy.
+
+Interested in admin training and best practices more broadly? Reach out to your account team to be enrolled in admin training.
 :::
 
 ::: {.card}
 [Take this with you]{.label}
 
 The slides, including the **cheat-sheet appendix** with all the commands, are on GitHub (link in the footer).
+
+[VIP](https://posit-dev.github.io/vip/), Posit's open-source test suite, makes upgrades and testing easier.
 :::
 
 ::::::
 
+## Resources
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Plan the upgrade**
+
+- [How to upgrade and/or migrate Posit Team](https://docs.posit.co/how-to-guides/upgrade-os-and-product/)
+- [Supported versions and end-of-support dates](https://docs.posit.co/supported-versions/)
+- [Platform support](https://docs.posit.co/platform-support.html) (operating systems)
+- Release notes: [Workbench](https://docs.posit.co/ide/news/) · [Connect](https://docs.posit.co/connect/news/) · [Package Manager](https://docs.posit.co/rspm/news/)
+
+**Do the upgrade**
+
+- Upgrade guides: [Workbench](https://docs.posit.co/ide/server-pro/admin/upgrade/upgrade.html) · [Connect](https://docs.posit.co/connect/admin/upgrade/) · [Package Manager](https://docs.posit.co/rspm/admin/server-management.html#upgrading)
+- Backups: [Workbench](https://docs.posit.co/ide/server-pro/admin/server_management/backup_guide.html) · [Connect](https://docs.posit.co/connect/admin/server-management/backups/) · [Package Manager](https://docs.posit.co/rspm/admin/server-management.html#backups)
+- [Pro Drivers installation and upgrades](https://docs.posit.co/data-sources/admin/pro-drivers/installation.html)
+
+**Test it**
+
+- [VIP](https://posit-dev.github.io/vip/): Posit's open-source test suite for Posit Team
+- [What is VIP?](https://academy.posit.co/what-is-vip): a Posit Academy course
+:::
+
+::: {.column width="50%"}
+**Know your environment**
+
+- [Posit Team reference architecture](https://docs.posit.co/reference-architectures/posit-team.html): how the three products fit together
+- [Networking and firewall requirements](https://docs.posit.co/getting-started/networking.html)
+- [Workbench SELinux configuration](https://docs.posit.co/ide/server-pro/admin/access_and_security/selinux_configuration.html)
+
+**Learn more and get help**
+
+- [Care and Feeding of your Posit Products](https://academy.posit.co/onboarding-care-and-feeding): a ~30 minute Posit Academy course
+- [Posit Support](https://docs.posit.co/support.html)
+:::
+
+::::
+
 ## Thank you! 🎊
 
-![](/img/deploying-new-release.jpg){fig-align="center" width=53%}
+![](/img/if it aint broke.jpg){fig-align="center" width=53%}
 
 ::: {style="text-align: center;"}
 **Questions?**
@@ -368,19 +581,9 @@ Lisa Anders · <lisa.anders@posit.co>
 Press **C** for confetti 🎉 (it bursts from wherever the mouse pointer is).
 :::
 
-## Resources
-
-- How to upgrade and/or migrate Posit Team: <https://docs.posit.co/how-to-guides/upgrade-os-and-product/>
-- Supported versions and end-of-support dates: <https://docs.posit.co/supported-versions/>
-- Upgrade guides: [Workbench](https://docs.posit.co/ide/server-pro/admin/upgrade/upgrade.html) · [Connect](https://docs.posit.co/connect/admin/upgrade/) · [Package Manager](https://docs.posit.co/rspm/admin/server-management.html#upgrading)
-- Backups: [Workbench](https://docs.posit.co/ide/server-pro/admin/server_management/backup_guide.html) · [Connect](https://docs.posit.co/connect/admin/server-management/backups/) · [Package Manager](https://docs.posit.co/rspm/admin/server-management.html#backups)
-- Release notes: [Workbench](https://docs.posit.co/ide/news/) · [Connect](https://docs.posit.co/connect/news/) · [Package Manager](https://docs.posit.co/rspm/news/)
-- Platform support: <https://docs.posit.co/platform-support.html>
-- Take the Academy "Care and Feeding of your Posit Products" course (~30 min): <https://academy.posit.co/onboarding-care-and-feeding> 
-
 # Appendix: cheat sheet {background-color="#17212b"}
 
-Technical details and commands, for questions after the talk.
+Technical details and commands
 
 ## Cheat sheet: which version am I on?
 
@@ -522,7 +725,7 @@ Guide: [Package Manager backups](https://docs.posit.co/rspm/admin/server-managem
 :::
 
 ::: {.horror}
-[Back up the encryption key, every product]{.label}
+[Back up the encryption key]{.label}
 
 | Product | Key file (default) |
 |---|---|
@@ -530,7 +733,7 @@ Guide: [Package Manager backups](https://docs.posit.co/rspm/admin/server-managem
 | Connect | `/var/lib/rstudio-connect/db/secret.key` |
 | Package Manager | `/var/lib/rstudio-pm/persistent/encryption/rstudio-pm.key` |
 
-Lose the key, and **everything encrypted with it can't be decrypted**: passwords in the config files, Connect's content environment variables, Package Manager's Git credentials. Package Manager won't even show an error: it makes a new key and starts normally.
+Lose the key, and **everything encrypted with it can't be decrypted**: passwords in the config files, Connect's content environment variables, Package Manager's Git credentials. 
 :::
 
 ::: notes
@@ -656,7 +859,7 @@ vip report
 :::
 
 ::: {.lesson}
-VIP covers the basics. Pair it with the [user-testing list](#recap-user-testing) for real users and real content.
+VIP covers the basics. Pair it with the [user-testing list](#user-testing-checklist) for real users and real content.
 :::
 
 ## Cheat sheet: migrating to a new server
@@ -761,7 +964,7 @@ sudo /opt/rstudio-connect/bin/license-manager status       # Connect
 sudo /opt/rstudio-pm/bin/license-manager status            # Package Manager
 ```
 
-Workbench warns users within 15 days of expiry. Most procurement cycles need more lead time than that.
+All three products warn you before a license expires, but procurement often takes longer than that. **Set a calendar reminder** well ahead of the expiry date.
 
 Moving a license? **Deactivate it first:** `license-manager deactivate`
 
@@ -778,7 +981,6 @@ openssl x509 -enddate -noout -in /etc/rstudio/your_domain_name.crt
 | Connect | `/etc/rstudio-connect/rstudio-connect.gcfg`: `[HTTPS] Certificate`, `Key` |
 | Package Manager | `/etc/rstudio-pm/rstudio-pm.gcfg`: `[HTTPS] Certificate`, `Key` |
 
-⚠️ Package Manager's `HTTPS.Permanent` turns on HSTS for 30 days. If the certificate then expires, **browsers won't let users fall back to HTTP**.
 
 ### Monitoring
 
@@ -789,9 +991,109 @@ curl http://<server>:8787/health-check     # includes license-days-left
 # Connect
 curl -I http://<server>:3939/__ping__
 
-# Package Manager (/__ping__ does NOT reflect license state)
+# Package Manager 
 curl -I http://<server>:4242/__api__/status    # HTTP 402 = no valid license
 rspm check-config                              # PASS/FAIL incl. license + DB
 ```
 
+:::
+
+## Cheat sheet: hardening checks
+
+::: {.panel-tabset}
+
+### SELinux
+
+```bash
+getenforce                                  # Enforcing, Permissive, or Disabled
+sestatus                                    # detailed policy and mode status
+
+sudo dnf install setroubleshoot setroubleshoot-server   # RHEL / Rocky
+sudo ausearch -m AVC,USER_AVC -ts recent    # recent denials in the audit log
+sudo ausearch -m AVC -ts recent | audit2why # explain a denial in plain English
+
+restorecon -Rv /home/<username>             # fix SELinux context on a user's files
+```
+
+Enforcing mode works with all three (and some teams require it), but it takes effort. Where possible, start in **permissive** mode, review the denials, tailor the policy, then switch to enforcing. Workbench has a [SELinux policy module](https://docs.posit.co/ide/server-pro/admin/access_and_security/selinux_configuration.html) (preview). For more, see [SELinux: a quick primer and troubleshooter](https://support.posit.co/hc/en-us/articles/4579112985751-SELinux-a-quick-primer-and-troubleshooter).
+
+### AppArmor
+
+```bash
+sysctl kernel.apparmor_restrict_unprivileged_userns   # 1 = restricted
+```
+
+AppArmor can stay on with all three (and some teams require it), but it takes effort. On Ubuntu, the user-namespace restriction can block sessions and installs. Where possible, find what's blocked and allow only what's needed, rather than turning the restriction off. See [AppArmor with Posit Team](https://support.posit.co/hc/en-us/articles/31388118748183-Apparmor-with-Posit-Teams).
+
+### FIPS & TLS
+
+```bash
+fips-mode-setup --check                     # RHEL
+cat /proc/sys/crypto/fips_enabled           # Ubuntu: 1 = enabled, 0 = disabled
+```
+
+| Product | FIPS encryption | TLS 1.3 only |
+|---|---|---|
+| Workbench | FIPS fix on RHEL 9 / 10 in 2026.01 | `ssl-protocols=TLSv1.3` in `rserver.conf` |
+| Connect | `UseFIPSEncryption` ([docs](https://docs.posit.co/connect/admin/security/encryption-key/index.html#fips-mode)) | `MinimumTLS = 1.3` |
+| Package Manager | `UseFIPSEncryption` ([docs](https://docs.posit.co/rspm/admin/appendix/configuration.html#Server.UseFIPSEncryption)) | `MinimumTLS = 1.3` |
+
+A sign it's FIPS: `illegal or unsupported padding mode` errors, or failures with AD join.
+
+### umask & firewall
+
+```bash
+umask                                       # 0022 good, 0077 breaks shared installs
+umask 0022                                  # set before installing R / Python / Jupyter as root
+sudo chmod -R og+rX /opt/python/<version>   # fix files installed with a strict umask
+
+sudo firewall-cmd --state                   # is firewalld running?
+```
+
+A too-strict umask during install is a common reason Jupyter fails to launch.
+
+:::
+
+## Validated environments: resources {.scrollable}
+
+For teams that need to validate their environment (for example, in regulated industries), these resources can help:
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**Start here**
+
+- [Posit compliance and validation document](https://posit.co/sites/default/files/file/2026-06/rstudio_compliance_validation.pdf) (a new one is in the works, so check back with us periodically)
+- [Posit docs, including release notes](https://docs.posit.co/)
+
+**Testing your installation**
+
+- [VIP](https://posit-dev.github.io/vip/): Posit's open-source test suite for Posit Team
+- [Extending VIP](https://posit-dev.github.io/vip/guide/#extending-vip) with your own checks
+
+**Assessing package risk**
+
+- [Metadata, risk-driven assessment of R packages](https://phuse.s3.eu-central-1.amazonaws.com/Archive/2025/Connect/US/Orlando/PAP_OS22.pdf) (PHUSE). Tools: riskmetric, or Atorus OpenVal.
+:::
+
+::: {.column width="50%"}
+**Workshops and talks**
+
+- posit::conf(2025) workshop, reproducible environments: [repo](https://github.com/posit-conf-2025/reproducible-environments) · [slides](https://posit-conf-2025.github.io/reproducible-environments/#/title-slide)
+- posit::conf(2026) workshop, R in pharma and regulated environments: [repo and materials](https://github.com/posit-conf-2026/r-pharma-regulated)
+- [Posit Workbench for clinical workflows](https://posit.co/blog/team-101-posit-workbench/), with Johnson & Johnson
+
+**Community**
+
+- [R in Pharma](https://rinpharma.com/)
+- [Posit Data Science Hangouts](https://posit.co/data-science-hangout)
+
+:::
+
+::::
+
+::: notes
+Validation is its own talk. This slide points people to resources instead of covering it here.
+
+Internal only (not on the slide, because the deck and repo are public): there's a Slack conversation with more context in the Posit workspace.
 :::

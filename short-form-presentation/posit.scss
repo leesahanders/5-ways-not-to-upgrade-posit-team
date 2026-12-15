@@ -376,3 +376,34 @@ $hex-strip-dark: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg
 
 // Keep inline commands on one line in footnote-style notes
 .reveal .aside-note code { white-space: nowrap; }
+
+// Three cards in a row (the big takeaway)
+.reveal .card-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+
+// Full-slide diagram images (data-state="full-image"): hide the hex strip, footer, and logo
+// reveal.js adds data-state values as classes on the viewport element
+.reveal-viewport.full-image .reveal .backgrounds::after,
+.reveal-viewport.full-image .reveal .footer,
+.reveal-viewport.full-image .reveal .slide-logo { display: none !important; }
+
+// Highlighted table items (Key releases by month)
+.reveal .hl {
+  background: rgba(238, 99, 49, 0.16);
+  border-radius: 3px;
+  padding: 0 3px;
+  font-weight: 600;
+}
+
+// Gotchas at the bottom of each timeline step
+.reveal .timeline .step .gotcha {
+  margin-top: 0.6em;
+  padding-top: 0.4em;
+  border-top: 1px dashed rgba($posit-orange, 0.6);
+  font-size: 0.9em;
+  .label { color: $posit-orange; }
+  ul { margin-top: 0.2em; }
+}
+
+// line the gotchas up along the bottom of every step
+.reveal .timeline .step { display: flex; flex-direction: column; }
+.reveal .timeline .step .gotcha { margin-top: auto; }
