@@ -36,14 +36,15 @@ editor: source
 | # | Section | Slides |
 |---|---|---|
 | 2–3 | Touch base | Easy, painless upgrades · Quick poll |
-| 4–5 | Why upgrade (the pitch) | What's in it for you? · Key releases by month |
-| 6 | Why it's hard | 6 ways not to upgrade |
-| 7 | The big takeaway | Three habits (free staging server, regular cadence, real testing) |
-| 8–9 | Best practices & UAT | A good upgrade, start to finish · User-testing checklist |
-| 10 | You're not alone | You don't have to do this alone |
-| 11–13 | A few of my favorite things | VIP · Download diagnostics button · Package blocking and cooldown |
-| 14–15 | Wrap up | Resources · Thank you / Questions |
-| 16–28 | Appendix | Cheat sheets · Validated environments: resources · Diagrams: around the products, inside the products |
+| 4 | Why upgrade (the pitch) | What's in it for you? |
+| 5 | The big takeaway | Three habits (free staging server, regular cadence, real testing) |
+| 6 | Why it's hard | 6 ways not to upgrade (one row per click) |
+| 7 | Best practices & UAT | A good upgrade, start to finish |
+| 8 | You're not alone | You don't have to do this alone |
+| 9 | What's new | Key releases by month |
+| 10–12 | A few of my favorite things | VIP · Download diagnostics button · Package blocking and cooldown |
+| 13–14 | Wrap up | Resources · Thank you / Questions |
+| 15–28 | Appendix | User-testing checklist · Cheat sheets · Validated environments: resources · Diagrams: around the products, inside the products |
 
 ::: notes
 Hidden planning slide: it doesn't show in the presentation. Slide numbers match the on-screen numbers (the title slide is 1). Update this table if the order changes.
@@ -218,6 +219,9 @@ So let's say that was compelling and you now want to upgrade. If you do want to 
 
 :::
 
+<!-- Show one table row per click. Delete this line to show the whole table at once. -->
+`<script>document.querySelectorAll(".recap tbody tr").forEach(r => r.classList.add("fragment"));</script>`{=html}
+
 ## A good upgrade, start to finish
 
 ::::::: {.timeline}
@@ -261,7 +265,8 @@ So let's say that was compelling and you now want to upgrade. If you do want to 
 
 **Test on staging, then announce**
 
-- **UAT:** power users run the user-testing list on staging
+- **UAT:** power users run [real work](#user-testing-checklist), **at the same time**
+- **Check the no's too:** the right people get in, the wrong people **don't**
 - Run **VIP** for the automated checks
 - Then announce: maintenance window, what's new, who to contact
 
@@ -310,6 +315,8 @@ So let's say that was compelling and you now want to upgrade. If you do want to 
 ::: notes
 So here is what a good upgrade looks like. Plan by reading the release notes, upgrade staging, test on staging with real users and VIP, announce, upgrade production, then watch.
 
+For the testing step, three things people forget: run a real workload (not just "it opens"), have several users on at once, and test the negatives. Check that people who shouldn't have access can't log in or see content, as well as that the right people can. The full user-testing checklist is the first slide of the appendix.
+
 Each of the six ways matches a step of this timeline: release notes and never upgrading (Plan), YOLO (Upgrade staging), Surprise (Test on staging, then announce; and Watch), OS upgrades and maintenance (Upgrade production).
 
 History note for the Plan gotcha: in January 2021, Workbench 1.4 (then RStudio Server Pro) needed a PostgreSQL database set up **before** upgrading a load-balanced cluster. It was right there in the release notes.
@@ -328,65 +335,6 @@ Sources:
 - OS upgrades: the Posit Team upgrade how-to guide ("An in-place upgrade of the Linux OS is not recommended").
 
 There's no published compatibility matrix between Workbench, Connect, and Package Manager. If a customer asks, the honest answer is "keep them all current and test them together on staging."
-:::
-
-## User-testing checklist
-
-A good starter list to run on **staging** before production:
-
-:::::: {.card-grid}
-
-::: {.card}
-[Workbench · developers]{.label}
-
-- Log in with your real sign-in method (SSO, LDAP, ...)
-- Start a session in **each IDE** you use
-- Open an existing project and restore its `renv` / venv
-- Resume a suspended session
-- Launch a job (Slurm / Kubernetes, if used)
-- Have multiple users run "heavy" jobs to test for performance issues
-:::
-
-::: {.card}
-[Connect · publishers & viewers]{.label}
-
-- Log in with your real sign-in method (SSO, LDAP, ...)
-- Publish new content, and redeploy an existing item
-- Open your **most-used** apps, APIs, and reports
-- Run a scheduled report, and check the email
-- Test content that uses data connections or OAuth integrations
-:::
-
-::: {.card}
-[Package Manager]{.label}
-
-- Install R **and** Python packages from each repo
-- Confirm you get binaries for the right OS
-- Check curated, blocked, and authenticated repos
-- Run a Git builder
-:::
-
-::: {.card}
-[Admins]{.label}
-
-- Users, groups, and permissions look right
-- License status and health checks pass
-- Logs are clean: no new errors or deprecation warnings
-- Data sources and integrations connect
-:::
-
-::::::
-
-::: {.lesson}
-Once it's written down, rerunning it gets quick. Ask 2–3 power users to test their real work on staging. They know what "normal" looks like. You can automate the basics with [VIP](https://posit-dev.github.io/vip/).
-
-VIP is Posit's open-source test suite for verifying Posit Team installations. It runs basic checks against Workbench, Connect, and Package Manager: `uv tool install posit-vip`, then `vip verify`.
-:::
-
-::: notes
-Turn this into the team's upgrade runbook. Each upgrade, the list gets better: anything that broke last time becomes a new line.
-
-VIP is Posit's open-source test suite for verifying Posit Team installations. It runs basic checks against Workbench, Connect, and Package Manager: `uv tool install posit-vip`, then `vip verify`.
 :::
 
 ## You don't have to do this alone
@@ -409,6 +357,8 @@ Running into issues? Our [support team](https://docs.posit.co/support.html) is h
 [Posit Academy]{.label}
 
 [Care and Feeding of your Posit Products](https://academy.posit.co/onboarding-care-and-feeding): a ~30 minute course on keeping your servers healthy.
+
+[What is VIP?](https://academy.posit.co/what-is-vip): learn to test your install with VIP, with a built-in sandbox.
 
 Interested in admin training and best practices more broadly? Reach out to your account team to be enrolled in admin training.
 :::
@@ -771,6 +721,65 @@ Press **C** for confetti 🎉 (it bursts from wherever the mouse pointer is).
 # Appendix: cheat sheet {background-color="#17212b"}
 
 Technical details and commands
+
+## User-testing checklist
+
+A good starter list to run on **staging** before production:
+
+:::::: {.card-grid}
+
+::: {.card}
+[Workbench · developers]{.label}
+
+- Log in with your real sign-in method (SSO, LDAP, ...)
+- Start a session in **each IDE** you use
+- Open an existing project and restore its `renv` / venv
+- Resume a suspended session
+- Launch a job (Slurm / Kubernetes, if used)
+- Have multiple users run "heavy" jobs to test for performance issues
+:::
+
+::: {.card}
+[Connect · publishers & viewers]{.label}
+
+- Log in with your real sign-in method (SSO, LDAP, ...)
+- Publish new content, and redeploy an existing item
+- Open your **most-used** apps, APIs, and reports
+- Run a scheduled report, and check the email
+- Test content that uses data connections or OAuth integrations
+:::
+
+::: {.card}
+[Package Manager]{.label}
+
+- Install R **and** Python packages from each repo
+- Confirm you get binaries for the right OS
+- Check curated, blocked, and authenticated repos
+- Run a Git builder
+:::
+
+::: {.card}
+[Admins]{.label}
+
+- Users, groups, and permissions look right
+- License status and health checks pass
+- Logs are clean: no new errors or deprecation warnings
+- Data sources and integrations connect
+:::
+
+::::::
+
+::: {.lesson}
+Once it's written down, rerunning it gets quick. Ask 2–3 power users to test their real work on staging. They know what "normal" looks like. You can automate the basics with [VIP](https://posit-dev.github.io/vip/).
+
+VIP is Posit's open-source test suite for verifying Posit Team installations. It runs basic checks against Workbench, Connect, and Package Manager: `uv tool install posit-vip`, then `vip verify`.
+:::
+
+::: notes
+Turn this into the team's upgrade runbook. Each upgrade, the list gets better: anything that broke last time becomes a new line.
+
+VIP is Posit's open-source test suite for verifying Posit Team installations. It runs basic checks against Workbench, Connect, and Package Manager: `uv tool install posit-vip`, then `vip verify`.
+:::
 
 ## Cheat sheet: which version am I on?
 

@@ -32,3 +32,10 @@ env.bak/
 venv.bak/
 # Internal-only notes (public repo! never commit these)
 **/story-sources-internal.md
+
+# Raw demo footage (can show real names and hosts)
+demo-output/
+
+# Local deploy records (hold server addresses)
+**/rsconnect-python/
+vip-extensibility/vip.toml

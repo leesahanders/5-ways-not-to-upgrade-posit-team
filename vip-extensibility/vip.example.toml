@@ -1,0 +1,14 @@
+# Copy this to vip.toml and put in your own server. vip.toml is git-ignored.
+# Keep API keys and passwords out of this file.
+
+[general]
+deployment_name = "Staging Connect"
+
+[connect]
+url = "https://connect.example.com"
+# version = "2026.06.1"   # optional: VIP also checks that the server matches
+
+[auth]
+# How people sign in to Connect: "password", "oidc", "saml", or "oauth2".
+# If this is wrong, VIP's two sign-in tests fail.
+provider = "oauth2"
