@@ -37,11 +37,13 @@ editor: source
 |---|---|---|
 | 2–3 | Touch base | Easy, painless upgrades · Quick poll |
 | 4–5 | Why upgrade (the pitch) | What's in it for you? · Key releases by month |
-| 6–8 | Why it's hard | Around the products · Inside the products · 6 ways not to upgrade |
-| 9 | The big takeaway | Three habits (free staging server, regular cadence, real testing) |
-| 10–11 | Best practices & UAT | A good upgrade, start to finish · User-testing checklist |
-| 12–14 | You're not alone | You don't have to do this alone · Resources · Thank you / Questions |
-| — | Appendix | Cheat sheets · Validated environments: resources |
+| 6 | Why it's hard | 6 ways not to upgrade |
+| 7 | The big takeaway | Three habits (free staging server, regular cadence, real testing) |
+| 8–9 | Best practices & UAT | A good upgrade, start to finish · User-testing checklist |
+| 10 | You're not alone | You don't have to do this alone |
+| 11–13 | A few of my favorite things | VIP · Download diagnostics button · Package blocking and cooldown |
+| 14–15 | Wrap up | Resources · Thank you / Questions |
+| 16–28 | Appendix | Cheat sheets · Validated environments: resources · Diagrams: around the products, inside the products |
 
 ::: notes
 Hidden planning slide: it doesn't show in the presentation. Slide numbers match the on-screen numbers (the title slide is 1). Update this table if the order changes.
@@ -163,111 +165,38 @@ So what's in it for you to upgrade. I'll start with the pitch. Not just that we'
 3. **Positron:** Positron Pro GA in Workbench (2025.09), and you can now upgrade Positron without upgrading Workbench (2026.04).
 :::
 
-## Key releases by month {.scrollable}
+## The big takeaway: three habits for boring upgrades
 
-The key highlights from 18 months of releases according to me. Connect ships monthly. Workbench and Package Manager moved to (nearly) monthly releases starting with **2026.04**, so expect more to choose from. 
+:::::: {.card-grid .three}
 
-::: {.panel-tabset}
+::: {.card}
+[1 · A staging server]{.label}
 
-### Workbench
-
-| Release | Security | For users | For admins & platform |
-|---|---|---|---|
-| **2026.11** | — | Git credentials managed for VS Code and Positron | Identity federation with Connect; Posit Assistant through Connect's LLM gateway; faster Kubernetes session starts |
-| **2026.10** | Stronger protection for stored AWS credentials | Agent Activity (Preview): your own AI usage and estimated costs | OpenTelemetry export to multiple endpoints |
-| **2026.09** | — | [Posit Assistant bundled for RStudio Pro, so it works air-gapped]{.hl} | Posit Assistant admin controls; AWS ECR for Kubernetes |
-| **2026.08** | Proxied ports checked against the requesting user | — | Rootless Kubernetes GA; Ubuntu 26 added; Debian 12 dropped |
-| **2026.07** | Idle VS Code and Positron sessions now honor login timeouts | — | Profile changes apply on reload; `--check-config`; Slurm 26.05 |
-| **2026.06** | — | — | Rootless Kubernetes with SCIM / JIT; add / update / delete user CLI; Chronicle (Preview) |
-| **2026.05** | PKCE for OpenID Connect, on by default; encrypted client secrets | — | Several custom OAuth integrations per issuer; images move to `posit/*` |
-| **2026.04** | — | [Posit Assistant and Next Edit Suggestions in RStudio]{.hl} | Upgrade Positron without upgrading Workbench; R 4.6; Debian 13 |
-| **2026.01** | Session RPC cookies revoked when a session ends or a user is locked | Managed credentials in Workbench Jobs | Custom OAuth managed credentials; enforced Positron settings |
-| **2025.09** | CSRF protection extended (2025.09.2) | [Positron Pro GA]{.hl}; new homepage | JIT group provisioning; Prometheus metrics GA; RHEL 10 added; Ubuntu 20.04 dropped |
-
-: {tbl-colwidths="[10,30,30,30]"}
-
-### Connect
-
-| Release | Security | For users | For admins & platform |
-|---|---|---|---|
-| **2026.11** | CVE fixes (2026.11.0 and .1); user and group APIs enforce read permissions | [AI Gateway (Early Access)]{.hl} | Permissions editor for every role; process management API |
-| **2026.10** | Users must consent to OAuth clients; password self-registration off by default | [Built-in MCP server for AI agents]{.hl}; archive content | Requires rsconnect 1.8.0+, rsconnect-python 1.28.1+, and Git 2.31+ |
-| **2026.09** | Older TLS ciphers (RSA key exchange, 3DES) removed | In-app notifications | Custom Publisher permissions; restrict runtime versions |
-| **2026.08** | Server header no longer shows the version | Browser console for MCP servers | Identity federation on by default |
-| **2026.07** | `/server_settings` no longer public; audit events for credential access | Trusted publishing from CI/CD; Reviewer role | Active Directory nested groups; SSSD for run-as-current-user |
-| **2026.06** | — | AWS Workload Identity; Node.js GA | Run-as-current-user GA; R off by default on new installs; Debian 12 dropped |
-| **2026.05** | — | Authenticated Package Manager repos | [SCIM v2.0 provisioning]{.hl}; Ubuntu 26.04 |
-| **2026.04** | — | MCP servers auto-detected; Node.js (Early Access) | New off-host (Kubernetes) implementation |
-| **2026.03** | — | Content Settings panel and Usage tab; Azure Workload Identity | Execution environments managed through Helm values |
-| **2026.02** | — | OAuth 2.1 for MCP clients; Vault, OpenAI, Anthropic integrations | OpenTelemetry export; ARM64 (Ubuntu 24.04, RHEL 10) |
-| **2026.01** | PKCE for OAuth2 / OIDC sign-in, on by default | — | Service tokens that don't use a license seat |
-| **2025.12** | Input-sanitization fixes | Faster Python builds | Limit who can use each OAuth integration; Debian 13 |
-| **2025.11** | — | Panel apps; Gallery replaces Jumpstart examples | New Prometheus metrics; SLES 15 SP7 |
-| **2025.10** | — | — | PostgreSQL 17 |
-| **2025.09** | CVE fixes | uv pip is the default Python installer; new content list | Run-as-current-user (Early Access); RHEL 10 |
-| **2025.07** | CVE fix | Several OAuth integrations per content item; Vertex AI | Off-host images and runtimes must match |
-| **2025.06** | CVE fixes | Azure OpenAI integration; schedule end dates; plumber2 APIs | Non-root off-host execution; NFS and PVC mounts; Ubuntu 20.04 dropped |
-
-: {tbl-colwidths="[10,30,30,30]"}
-
-### Package Manager
-
-| Release | Security | For users | For admins & platform |
-|---|---|---|---|
-| **2026.11** | Critical file-read fix (2026.11.2); CVE fixes; log files now `0600` | Package Requests (experimental) | R 3.6 no longer supported |
-| **2026.10** | Curated Bioconductor; audit log for authenticated-repo access | — | openSUSE 15.6 / SLES 15 SP6 dropped; readiness probes move to `/__cluster-health__` |
-| **2026.09** | Allowlist for Git builder hosts | AI agent plugins GA | Git credentials need a new token scope |
-| **2026.08** | SBOMs for portable binaries | Bioconductor binaries; portable Linux binaries GA | — |
-| **2026.06** | [Block package versions until they reach a minimum age]{.hl} | AI agent plugins (experimental); redesigned homepage | `rspm check-config`; `/__cluster-health__`; Debian 12 binaries no longer updated |
-| **2026.05** | Curated VS Code extensions | Redesigned search and package pages | Ubuntu 26.04 and R 4.6 binaries |
-| **2026.04** | Require SSO for the whole UI; token management UI | VS Code extensions (Open VSX) | Debian 13 binaries |
-| **2025.12** | Git builders can use OAuth2 federated or GitHub App credentials | MCP server for AI assistants | ARM64 server install; SLES 15 SP7; storage audit off by default |
-| **2025.09** | [Block packages by CVSS score]{.hl} | ARM64 CRAN binaries | [SSO with OpenID Connect]{.hl}; RHEL 10 added; Ubuntu 20.04 dropped |
-
-: {tbl-colwidths="[10,30,30,30]"}
-
+Maintain a **free** staging server, so production is only touched after the lessons are learned on staging.
 :::
 
-::: notes
-But it really is worth it to upgrade. Here is a table where I'm pulling out some of the key releases that really stand out just to me, obviously there is a lot more than this. If I only highlight two per product:
+::: {.card}
+[2 · A regular cadence]{.label}
 
-- **Workbench:** Positron Pro GA (2025.09), and Posit Assistant (2026.04, air-gapped in 2026.09).
-- **Connect:** SCIM provisioning (2026.05), and the built-in MCP server (2026.10) with the AI Gateway (2026.11).
-- **Package Manager:** SSO with OpenID Connect (2025.09), and supply-chain protection: block by CVSS score (2025.09) plus the minimum-age cooldown (2026.06).
-
-Source: each product's release notes, checked 2026-12-14. The newest releases are Workbench 2026.11.1, Connect 2026.11.1, and Package Manager 2026.11.2. No 2026.12 releases yet.
-
-Release cadence, from the release history (the notes don't announce it): Connect ships monthly (there was no 2025.08). Workbench has shipped every month since 2026.04; before that, about every four months (2025.05, 2025.09, 2026.01). Package Manager has shipped almost every month since 2026.04 (no 2026.07); before that 2025.04, 2025.09, 2025.12.
-
-Workbench's release notes don't list CVE IDs, so its Security column shows hardening items instead.
-
-License tier: Package Manager's Package Requests needs an Enhanced or Advanced license.
-
-Pick one row per product to talk through, based on the poll results. Everything else is reference.
+**Upgrade regularly** (e.g., quarterly), so each upgrade is small and always read the release notes. 
 :::
 
-## {#around-the-products data-state="full-image" background-image="img/upgrade-around-the-products.png" background-size="contain" background-color="#ffffff"}
+::: {.card}
+[3 · Real testing]{.label}
 
-::: notes
-But upgrades really can be hard. And I wanted to  capture and validate that. And there can be a lot of reasonsfor why, every customer runs into different challenges in my experience, but the biggest contributor is just how complex it is. This image is just everything outside of the products. These are all the moving parts that exist independent to the actual software. All of these matter and have their own upgrade cadence, but you can also learn interesting lessons about cross-product interoperability while going through an upgrade which can make it harder to upgrade next time. And if we zoom in to just the products....
-
-Start outside the products: the network they sit on, the Linux platform, runtimes and client tools, security hardening, sign-in, and data connections. All of this has to be the same in staging and production.
-
-Then the Promote arrow: test in staging (UAT + VIP), then promote. Production is the same setup, so whatever passed in staging should pass there.
-
-The orange badges show when a feature arrived. If a feature someone wants has a badge newer than their version, that's a reason to upgrade.
-
-Image exported from diagrams/upgrade-around-the-products.drawio. After editing, export again over img/upgrade-around-the-products.png (draw.io: File → Export as → PNG, zoom 200%).
+Run the new **VIP** tool, and have key power users do UAT on staging.
 :::
 
-## {#inside-the-products data-state="full-image" background-image="img/upgrade-inside-the-products.png" background-size="contain" background-color="#ffffff"}
+::::::
+
+![](/img/aint-broke-dont-fix-it.jpg){fig-align="center" width=38%}
 
 ::: notes
-Here we can see just the key infrastrucutre pieces of each product, and there still a lot going on. Between infra choices, feature choices, security choices that can lead vastly different setups by customer. (Validation is its own talk: see the placeholder in the appendix.)
+So let's say that was compelling and you now want to upgrade. If you do want to talk more about it and the product roadmaps we absolutely can, or we can try to have a session with our actual enineering team. ut lets say I've convinced you. And if there is one takeawy from this presentation I want it to be this slide. There three tools in your toolbelt that help you do this: 
 
-Now zoom into the three products: what each one does, how users sign in to it, its data connections and AI features, and what it stores. The database & storage boxes are what you back up before every upgrade, including the encryption keys.
-
-Image exported from diagrams/upgrade-inside-the-products.drawio. After editing, export again over img/upgrade-inside-the-products.png (draw.io: File → Export as → PNG, zoom 200%).
+- Maintain a **free** staging server so production is only touched after any lessons have been learned on staging
+- **Upgrade regularly** (e.g., quarterly), so each upgrade is small
+- Use the new VIP tool and engage with key power users to perform UAT
 :::
 
 ## 6 ways not to upgrade, and what to do instead
@@ -287,40 +216,6 @@ Image exported from diagrams/upgrade-inside-the-products.drawio. After editing, 
 
 : {tbl-colwidths="[24,40,36]"}
 
-:::
-
-## The big takeaway: three habits for boring upgrades
-
-:::::: {.card-grid .three}
-
-::: {.card}
-[1 · A staging server]{.label}
-
-Maintain a **free** staging server, so production is only touched after the lessons are learned on staging.
-:::
-
-::: {.card}
-[2 · A regular cadence]{.label}
-
-**Upgrade regularly** (e.g., quarterly), so each upgrade is small.
-:::
-
-::: {.card}
-[3 · Real testing]{.label}
-
-Run the new **VIP** tool, and have key power users do UAT on staging.
-:::
-
-::::::
-
-![](/img/aint-broke-dont-fix-it.jpg){fig-align="center" width=38%}
-
-::: notes
-So let's say that was compelling and you now want to upgrade. If you do want to talk more about it and the product roadmaps we absolutely can, or we can try to have a session with our actual enineering team. ut lets say I've convinced you. And if there is one takeawy from this presentation I want it to be this slide. There three tools in your toolbelt that help you do this: 
-
-- Maintain a **free** staging server so production is only touched after any lessons have been learned on staging
-- **Upgrade regularly** (e.g., quarterly), so each upgrade is small
-- Use the new VIP tool and engage with key power users to perform UAT
 :::
 
 ## A good upgrade, start to finish
@@ -527,6 +422,298 @@ The slides, including the **cheat-sheet appendix** with all the commands, are on
 :::
 
 ::::::
+
+## Key releases by month {.scrollable}
+
+The key highlights from 18 months of releases according to me. Connect ships monthly. Workbench and Package Manager moved to (nearly) monthly releases starting with **2026.04**, so expect more to choose from. 
+
+::: {.panel-tabset}
+
+### Workbench
+
+| Release | Security | For users | For admins & platform |
+|---|---|---|---|
+| **2026.12** | Oversized requests rejected before sign-in | Pick a project folder when launching a session (preview homepage) | [Download diagnostics from the admin dashboard]{.hl}; managed settings for Claude Code, Codex, and Copilot CLI; Kubernetes 1.37 |
+| **2026.11** | — | Git credentials managed for VS Code and Positron | Identity federation with Connect; Posit Assistant through Connect's LLM gateway; faster Kubernetes session starts |
+| **2026.10** | Stronger protection for stored AWS credentials | Agent Activity (Preview): your own AI usage and estimated costs | OpenTelemetry export to multiple endpoints |
+| **2026.09** | — | [Posit Assistant bundled for RStudio Pro, so it works air-gapped]{.hl} | Posit Assistant admin controls; AWS ECR for Kubernetes |
+| **2026.08** | Proxied ports checked against the requesting user | — | Rootless Kubernetes GA; Ubuntu 26 added; Debian 12 dropped |
+| **2026.07** | Idle VS Code and Positron sessions now honor login timeouts | — | Profile changes apply on reload; `--check-config`; Slurm 26.05 |
+| **2026.06** | — | — | Rootless Kubernetes with SCIM / JIT; add / update / delete user CLI; Chronicle (Preview) |
+| **2026.05** | PKCE for OpenID Connect, on by default; encrypted client secrets | — | Several custom OAuth integrations per issuer; images move to `posit/*` |
+| **2026.04** | — | [Posit Assistant and Next Edit Suggestions in RStudio]{.hl} | Upgrade Positron without upgrading Workbench; R 4.6; Debian 13 |
+| **2026.01** | Session RPC cookies revoked when a session ends or a user is locked | Managed credentials in Workbench Jobs | Custom OAuth managed credentials; enforced Positron settings |
+| **2025.09** | CSRF protection extended (2025.09.2) | [Positron Pro GA]{.hl}; new homepage | JIT group provisioning; Prometheus metrics GA; RHEL 10 added; Ubuntu 20.04 dropped |
+
+: {tbl-colwidths="[10,30,30,30]"}
+
+### Connect
+
+| Release | Security | For users | For admins & platform |
+|---|---|---|---|
+| **2026.12** | Admins can review and revoke every API key; content can refuse API keys | Persistent home directory for content; SAS Viya integration | Scheduled Content page shows running and failed jobs; AI Gateway supports OpenAI |
+| **2026.11** | CVE fixes (2026.11.0 and .1); user and group APIs enforce read permissions | [AI Gateway (Early Access)]{.hl} | Permissions editor for every role; process management API |
+| **2026.10** | Users must consent to OAuth clients; password self-registration off by default | [Built-in MCP server for AI agents]{.hl}; archive content | Requires rsconnect 1.8.0+, rsconnect-python 1.28.1+, and Git 2.31+ |
+| **2026.09** | Older TLS ciphers (RSA key exchange, 3DES) removed | In-app notifications | Custom Publisher permissions; restrict runtime versions |
+| **2026.08** | Server header no longer shows the version | Browser console for MCP servers | Identity federation on by default |
+| **2026.07** | `/server_settings` no longer public; audit events for credential access | Trusted publishing from CI/CD; Reviewer role | Active Directory nested groups; SSSD for run-as-current-user |
+| **2026.06** | — | AWS Workload Identity; Node.js GA | Run-as-current-user GA; R off by default on new installs; Debian 12 dropped |
+| **2026.05** | — | Authenticated Package Manager repos | [SCIM v2.0 provisioning]{.hl}; Ubuntu 26.04 |
+| **2026.04** | — | MCP servers auto-detected; Node.js (Early Access) | New off-host (Kubernetes) implementation |
+| **2026.03** | — | Content Settings panel and Usage tab; Azure Workload Identity | Execution environments managed through Helm values |
+| **2026.02** | — | OAuth 2.1 for MCP clients; Vault, OpenAI, Anthropic integrations | [Download diagnostics from the System page]{.hl}; OpenTelemetry export; ARM64 (Ubuntu 24.04, RHEL 10) |
+| **2026.01** | PKCE for OAuth2 / OIDC sign-in, on by default | — | Service tokens that don't use a license seat |
+| **2025.12** | Input-sanitization fixes | Faster Python builds | Limit who can use each OAuth integration; Debian 13 |
+| **2025.11** | — | Panel apps; Gallery replaces Jumpstart examples | New Prometheus metrics; SLES 15 SP7 |
+| **2025.10** | — | — | PostgreSQL 17 |
+| **2025.09** | CVE fixes | uv pip is the default Python installer; new content list | Run-as-current-user (Early Access); RHEL 10 |
+| **2025.07** | CVE fix | Several OAuth integrations per content item; Vertex AI | Off-host images and runtimes must match |
+| **2025.06** | CVE fixes | Azure OpenAI integration; schedule end dates; plumber2 APIs | Non-root off-host execution; NFS and PVC mounts; Ubuntu 20.04 dropped |
+
+: {tbl-colwidths="[10,30,30,30]"}
+
+### Package Manager
+
+| Release | Security | For users | For admins & platform |
+|---|---|---|---|
+| **2026.12** | PyPI-quarantined projects blocked by default; exceptions for individual CVEs | Package Requests for Bioconductor | SSO on Enhanced licenses; manage repos, sources, and Git builders in the UI; TLS 1.2 minimum by default |
+| **2026.11** | Critical file-read fix (2026.11.2); CVE fixes; log files now `0600` | Package Requests (experimental) | R 3.6 no longer supported |
+| **2026.10** | Curated Bioconductor; audit log for authenticated-repo access | — | openSUSE 15.6 / SLES 15 SP6 dropped; readiness probes move to `/__cluster-health__` |
+| **2026.09** | Allowlist for Git builder hosts | AI agent plugins GA | Git credentials need a new token scope |
+| **2026.08** | SBOMs for portable binaries | Bioconductor binaries; portable Linux binaries GA | — |
+| **2026.06** | [Block package versions until they reach a minimum age]{.hl} | AI agent plugins (experimental); redesigned homepage | `rspm check-config`; `/__cluster-health__`; Debian 12 binaries no longer updated |
+| **2026.05** | Curated VS Code extensions | Redesigned search and package pages | Ubuntu 26.04 and R 4.6 binaries |
+| **2026.04** | Require SSO for the whole UI; token management UI | VS Code extensions (Open VSX) | Debian 13 binaries |
+| **2025.12** | Git builders can use OAuth2 federated or GitHub App credentials | MCP server for AI assistants | ARM64 server install; SLES 15 SP7; storage audit off by default |
+| **2025.09** | [Block packages by CVSS score]{.hl} | ARM64 CRAN binaries | [SSO with OpenID Connect]{.hl}; RHEL 10 added; Ubuntu 20.04 dropped |
+
+: {tbl-colwidths="[10,30,30,30]"}
+
+:::
+
+::: notes
+But it really is worth it to upgrade. Here is a table where I'm pulling out some of the key releases that really stand out just to me, obviously there is a lot more than this. If I only highlight two per product:
+
+- **Workbench:** Positron Pro GA (2025.09), and Posit Assistant (2026.04, air-gapped in 2026.09).
+- **Connect:** SCIM provisioning (2026.05), and the built-in MCP server (2026.10) with the AI Gateway (2026.11).
+- **Package Manager:** SSO with OpenID Connect (2025.09), and supply-chain protection: block by CVSS score (2025.09) plus the minimum-age cooldown (2026.06).
+
+Source: each product's release notes, checked 2026-12-14; the 2026.12 rows and the diagnostics items checked 2026-12-23.
+
+Download diagnostics: Connect added it in 2026.02.0 (not available with off-host execution; use the off-host diagnostics script there). Workbench added it in 2026.12.0: it collects from every node, and only admin superusers can use it unless `admin-diagnostics-allow-admins=1` is set. Before these releases, admins ran the diagnostics scripts from the command line.
+
+Release cadence, from the release history (the notes don't announce it): Connect ships monthly (there was no 2025.08). Workbench has shipped every month since 2026.04; before that, about every four months (2025.05, 2025.09, 2026.01). Package Manager has shipped almost every month since 2026.04 (no 2026.07); before that 2025.04, 2025.09, 2025.12.
+
+Workbench's release notes don't list CVE IDs, so its Security column shows hardening items instead.
+
+License tier: Package Manager's Package Requests needs an Enhanced or Advanced license.
+
+Pick one row per product to talk through, based on the poll results. Everything else is reference.
+:::
+
+## Here are a few of my favorite things: VIP 1/3
+
+**VIP** (Verified Installation of Posit) checks that Posit Team is installed correctly and working. Run it on staging after every upgrade.
+
+:::::: {.timeline .compact}
+
+::: {.step}
+**vip install**
+
+Set up the test browser
+:::
+
+::: {.step}
+**vip status**
+
+Quick check: are the servers up?
+:::
+
+::: {.step}
+**vip verify**
+
+Run the tests
+:::
+
+::: {.step}
+**vip report**
+
+Make an HTML report
+:::
+
+::: {.step}
+**vip cleanup**
+
+Remove leftover test content
+:::
+
+::::::
+
+```bash
+# Run from your workstation or a CI runner, not from the Posit servers
+vip verify --connect-url https://connect.example.com --interactive-auth
+vip verify --workbench-url https://workbench.example.com --interactive-auth
+vip verify --package-manager-url https://packagemanager.example.com
+```
+
+**The hard part is signing in. Use the first one that fits:**
+
+| Can you... | Use | Good to know |
+|---|---|---|
+| 1\. Open a browser on your machine? | `--interactive-auth` | Sign in the way you normally do, including SSO and MFA |
+| 2\. Use a test account and password? | `--headless-auth` | No display needed. For SSO, also set `idp` (Okta, Entra, ...) |
+| 3\. Create admin API keys? | `--api-auth` | Skips tests that need a browser. Workbench needs Enhanced or Advanced |
+| 4\. None of these? | Skip Workbench | Test Connect with an API key, and Package Manager without signing in |
+
+: {tbl-colwidths="[31,20,49]"}
+
+::: {.aside-note}
+**Get it:** `uv tool install posit-vip` · **Learn it:** [What is VIP?](https://academy.posit.co/what-is-vip) on Posit Academy, with a built-in sandbox · [VIP docs](https://posit-dev.github.io/vip/)
+:::
+
+::: notes
+The flow of events and the sign-in order come from Sam Cofer's VIP slides. Checked against VIP 2026.12.2.
+
+Live demo: `vip verify --package-manager-url https://p3m.dev` needs no login and should finish in under a minute.
+
+The flow:
+
+- `vip status` reads the URLs from a `vip.toml` file: `vip status --config vip.toml`. No config file? `vip verify --smoke` with the URL flags does a similar quick check.
+- `vip verify` writes `report/results.json`, and `vip report --open` turns it into a web page. It needs the Quarto CLI.
+- `vip cleanup` deletes `_vip_test` content from Connect and quits leftover VIP sessions on Workbench. Tests clean up after themselves, so this is for anything left behind.
+- To remove VIP itself: `vip uninstall` previews it, `vip uninstall --yes` does it, then `uv tool uninstall posit-vip`.
+
+Signing in:
+
+- Headless: set `VIP_TEST_USERNAME` and `VIP_TEST_PASSWORD`. If there's MFA, it asks for the code in the terminal. Use a test account, not your own.
+- API keys: set `VIP_CONNECT_API_KEY` (from the Connect UI) and `VIP_WORKBENCH_API_KEY`. For Workbench, turn on `workbench-api-enabled=1` and `workbench-api-super-admin-enabled=1` in `rserver.conf`, then run `rstudio-server generate-api-token super-admin vip <test-user>`.
+- One more option from Sam: if it's a staging server, you can take Workbench out of SSO mode for the test and use a local test user with `--headless-auth`.
+
+When a test fails, rerun just that part: `--categories workbench`, or `--filter test_launch_rstudio` for one test.
+
+Stuck login? Delete `~/.cache/vip/auth/` (Linux and macOS). Older versions kept `.vip-auth-cache.json` in the folder you ran it from.
+
+Self-signed certificate? Use `--ca-bundle <file>`. `--insecure` skips the check, so only use it in a lab.
+:::
+
+## Here are a few of my favorite things: Download diagnostics button 2/3
+
+Opening a support ticket? Download the diagnostics and attach them. No command line needed.
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**[Workbench](https://docs.posit.co/ide/server-pro/admin/server_management/administrative_dashboard.html#downloading-diagnostics)**, added with 2026.12.0
+
+![](/img/download-workbench-2.png){width=100%}
+
+- **Admin dashboard** → **Server** tab
+- Limited to superusers unless you set `admin-diagnostics-allow-admins=1` in `rserver.conf`
+:::
+
+::: {.column width="50%"}
+**[Connect](https://docs.posit.co/connect/admin/appendix/troubleshooting/index.html#diagnostics)**, added with 2026.02.0
+
+![](/img/download-connect.png){width=80%}
+
+- **System** → **Info** → **Diagnostics**
+- Not available with off-host (Kubernetes) execution: use the off-host diagnostics script
+:::
+
+::::
+
+::: {.lesson}
+**Review the files before you share them.** Workbench and Connect redact passwords and leave out private keys, but logs and other config go in unchanged. 
+:::
+
+::: notes
+Workbench: collection can take several minutes, and servers can respond more slowly while it runs. Downloads over 50 MB are split into numbered parts, so attach every part to the ticket.
+
+On older versions, use the command line: `sudo rstudio-server run-diagnostics` for Workbench, and `/opt/rstudio-connect/scripts/run-diagnostics.sh` for Connect.
+:::
+
+## Here are a few of my favorite things: Vulnerable package blocking and cooldown 3/3
+
+Bad releases are often caught and pulled soon after they're published. Two **Package Manager** settings keep them away from your users:
+
+:::: {.columns}
+
+::: {.column width="50%"}
+**1. Cooldown:** new versions wait 7 days
+
+```ini
+; /etc/rstudio-pm/rstudio-pm.gcfg
+[CRAN]
+DelaySyncDuration = 7d
+[Bioconductor]
+DelaySyncDuration = 7d
+[PyPI]
+DelaySyncDuration = 7d
+```
+
+Then restart: `sudo systemctl restart rstudio-pm`
+:::
+
+::: {.column width="50%"}
+**2. Block versions with known vulnerabilities**
+
+```bash
+# Create the rule (no restart needed)
+rspm create blocklist-rule --vulns
+
+# Test it: this should say "Blocked"
+rspm test blocklist-rules --repo=pypi \
+  --package-name=requests --version=2.19.1
+```
+
+Users who try to download a blocked version get `403 Forbidden`.
+:::
+
+::::
+
+:::::: {.card-grid .three}
+
+::: {.card}
+[Better together]{.label}
+
+If a version is reported as vulnerable during the cooldown, it's blocked before it ever appears. The tradeoff: **security fixes wait 7 days too.**
+:::
+
+::: {.card}
+[Need something that's blocked?]{.label}
+
+Try a fixed version first. If the CVE doesn't apply to you, accept just that one (2026.12+):
+
+`rspm create vulnerability-exception`
+:::
+
+::: {.card}
+[Which license?]{.label}
+
+**Enhanced:** `--vulns` for the whole server. **Advanced:** also per repo, by CVSS score, or a cooldown that allows exceptions (`--min-age=7d`, 2026.06+).
+:::
+
+::::::
+
+Docs: [Vulnerability blocking](https://docs.posit.co/rspm/admin/security/package.html#vulnerability-blocking) · [Delaying a mirror's sync](https://docs.posit.co/rspm/admin/security/package.html#delay-sync) · [Minimum-age rules](https://docs.posit.co/rspm/admin/security/package.html#age-blocking)
+
+::: notes
+Test new rules on staging first. Existing projects that pin a blocked version will fail to install it.
+
+Common mix-up: `[Vulnerabilities] Enabled = true` doesn't block anything. It only controls whether Package Manager downloads the vulnerability data (from OSV). You still need a blocklist rule.
+
+`DelaySyncDuration` has no exceptions. To let an urgent fix through early, use a `--min-age` rule for the cooldown instead.
+
+The full exception command: `rspm create vulnerability-exception --vuln-id=<CVE-ID> --reason="Why this is acceptable"`.
+
+`--vulns` blocks every known vulnerability, whatever its severity. `--min-severity=7.0` sets a threshold. CRAN and Bioconductor vulnerabilities have no scores, so they're still blocked unless you add `--block-unscored=false`.
+
+To check the cooldown, compare a package that releases often, like boto3. Package Manager should be about a week behind PyPI: run `pip index versions boto3 --index-url <URL>` against each one.
+
+To undo it: `rspm list blocklist-rules`, then `rspm delete blocklist-rule --id=<ID>`. For the cooldown, delete the `DelaySyncDuration` lines and restart.
+
+New in 2026.12, on every license tier: projects that PyPI has quarantined are blocked by default.
+:::
 
 ## Resources
 
@@ -1097,3 +1284,28 @@ Validation is its own talk. This slide points people to resources instead of cov
 
 Internal only (not on the slide, because the deck and repo are public): there's a Slack conversation with more context in the Posit workspace.
 :::
+
+## {#around-the-products data-state="full-image" background-image="img/upgrade-around-the-products.png" background-size="contain" background-color="#ffffff"}
+
+::: notes
+But upgrades really can be hard. And I wanted to  capture and validate that. And there can be a lot of reasonsfor why, every customer runs into different challenges in my experience, but the biggest contributor is just how complex it is. This image is just everything outside of the products. These are all the moving parts that exist independent to the actual software. All of these matter and have their own upgrade cadence, but you can also learn interesting lessons about cross-product interoperability while going through an upgrade which can make it harder to upgrade next time. And if we zoom in to just the products....
+
+Start outside the products: the network they sit on, the Linux platform, runtimes and client tools, security hardening, sign-in, and data connections. All of this has to be the same in staging and production.
+
+Then the Promote arrow: test in staging (UAT + VIP), then promote. Production is the same setup, so whatever passed in staging should pass there.
+
+The orange badges show when a feature arrived. If a feature someone wants has a badge newer than their version, that's a reason to upgrade.
+
+Image exported from diagrams/upgrade-around-the-products.drawio. After editing, export again over img/upgrade-around-the-products.png (draw.io: File → Export as → PNG, zoom 200%).
+:::
+
+## {#inside-the-products data-state="full-image" background-image="img/upgrade-inside-the-products.png" background-size="contain" background-color="#ffffff"}
+
+::: notes
+Here we can see just the key infrastrucutre pieces of each product, and there still a lot going on. Between infra choices, feature choices, security choices that can lead vastly different setups by customer. (Validation is its own talk: see the placeholder in the appendix.)
+
+Now zoom into the three products: what each one does, how users sign in to it, its data connections and AI features, and what it stores. The database & storage boxes are what you back up before every upgrade, including the encryption keys.
+
+Image exported from diagrams/upgrade-inside-the-products.drawio. After editing, export again over img/upgrade-inside-the-products.png (draw.io: File → Export as → PNG, zoom 200%).
+:::
+

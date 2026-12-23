@@ -407,3 +407,12 @@ $hex-strip-dark: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg
 // line the gotchas up along the bottom of every step
 .reveal .timeline .step { display: flex; flex-direction: column; }
 .reveal .timeline .step .gotcha { margin-top: auto; }
+
+// Slim timeline: one command and one line per step (VIP slide)
+.reveal .timeline.compact { margin: 0.3em 0 0.4em; }
+.reveal .timeline.compact .step {
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
+  p { margin: 0; }
+  p strong { font-family: 'Source Code Pro', monospace; font-size: 1.15em; color: $posit-blue; }
+}
